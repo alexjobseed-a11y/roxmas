@@ -2,6 +2,11 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<script>
+// Opens at midnight between December 24 and 25, Italian time, and stays open. Before that the published page sends to the Christmas Eve game.
+// ?anteprima=1 = Ale's early look; every other host (private preview) is always open.
+if(/\.github\.io$/.test(location.hostname)&&Date.now()<Date.UTC(2026,11,24,23,0,0)&&!/[?&]anteprima=1/.test(location.search))location.replace('vigilia/');
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
 <title>La Missione di Papy</title>
