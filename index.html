@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
 <title>La Missione di Papy</title>
 <meta name="claude:search" content="Interactive pixel-art Christmas greeting card in Italian, played like a small retro game. Swim across the sea by dragging a finger up and down, look around the sea and photograph a whale at the right moment, open two gift tickets by solving a crossword and a rebus, then pick dates and send them on WhatsApp.">
 <meta name="description" content="Tocca per giocare. Babacia ha due regali per te.">
@@ -61,7 +62,7 @@ fieldset{border:3px solid #fff;background:#101433;padding:12px;margin-top:16px;m
 legend{font-size:10px;color:#ffd23f;padding:0 6px;line-height:1.6}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 label{font-size:9px;line-height:1.7;display:block;min-width:0}
-input{display:block;width:100%;min-width:0;height:44px;margin-top:6px;font:16px/1.2 system-ui,sans-serif;color:#101433;background:#fff;border:3px solid #ffd23f;border-radius:0;padding:4px}
+input{-webkit-appearance:none;appearance:none;-webkit-user-select:auto;user-select:auto;display:block;width:100%;min-width:0;height:44px;margin-top:6px;font:16px/1.2 system-ui,sans-serif;color:#101433;background:#fff;border:3px solid #ffd23f;border-radius:0;padding:4px}
 fieldset em{display:block;font-style:normal;font-size:8px;line-height:1.8;color:#b9c1ee;margin-top:10px}
 #go{display:block;text-decoration:none;text-align:center;font-size:13px;padding:16px 8px;margin:22px 4px 0;background:#b3202a}
 #go small{display:block;font-size:8px;margin-top:7px}
@@ -130,7 +131,7 @@ var GEN=0;function later(f,ms){var g=GEN;return window.setTimeout(function(){if(
 
 // ---------- sound (8-bit, WebAudio) ----------
 var AC=null,muted=false;
-function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();}
+function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state!=='running'&&AC.state!=='closed'){var r=AC.resume();if(r&&r.catch)r.catch(function(){});}}
 function tone(f,d,type,vol,slide){if(muted||!AC)return;var t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=type||'square';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(vol||0.05,t);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+0.02);}
 function seq(n,step,type){n.forEach(function(f,i){later(function(){if(f)tone(f,step/1000*0.9,type,0.06);},i*step);});}
 var SFX={blip:function(){tone(820+Math.random()*80,0.03,'square',0.02);},ok:function(){seq([660,990],70);},star:function(k){tone(900+90*(k||0),0.09,'square',0.05,1400+90*(k||0));},
@@ -421,6 +422,9 @@ app.addEventListener('pointerdown',function(e){if(e.target.closest('#mute,#scn,.
 window.addEventListener('pointermove',function(e){var r=app.getBoundingClientRect();if(scene==='swim'&&(e.buttons||e.pointerType==='touch'))FY=e.clientY-r.top;else if(scene==='whale')whaleMove(e.clientX-r.left);});
 ['pointerup','pointercancel','blur'].forEach(function(n){window.addEventListener(n,function(){if(Z)Z.drag=null;});});
 document.addEventListener('contextmenu',function(e){e.preventDefault();});
+// iPhone: sound may only start when the finger lifts (not on pointerdown), and a drag must never move the page itself
+['touchend','click'].forEach(function(n){window.addEventListener(n,function(){if(!muted)audio();},true);});
+document.addEventListener('touchmove',function(e){if(e.cancelable&&!(e.target.closest&&e.target.closest('.sheet:not(#box)')))e.preventDefault();},{passive:false});
 var last=performance.now(),NOW=0;
 function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;if($('jump').style.display==='block')dt=0;NOW+=dt;cx.setTransform(DPR,0,0,DPR,0,0);cx.imageSmoothingQuality='high';
  if(scene==='swim')swim(dt);else if(scene==='whale'||scene==='whaletalk')whale(dt);
