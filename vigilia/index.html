@@ -42,6 +42,7 @@ body{font-family:P2,monospace;color:#fff;-webkit-user-select:none;user-select:no
 #box.near #room{filter:brightness(.62) saturate(.85)}#box.near #papy,#box.far .nav{display:none}
 #box.far #view{pointer-events:none}#view{transition:transform .38s cubic-bezier(.3,.8,.4,1)}#box.far #view{transition:none}#box.now #view{transition:none}
 .behind{position:absolute;left:0;right:0;top:0;height:68.45%;overflow:hidden;pointer-events:none}#papy{position:absolute;bottom:0;width:0;height:0}#papy div{position:absolute;left:0;bottom:0;width:0;height:0}#papy img{position:absolute;left:0;transform:translateX(-50%);display:none}
+#room>div>img{display:block;width:100%}
 .spot{position:absolute;width:14px;height:14px;margin:-7px;background:#ffe9a0;box-shadow:0 0 0 3px rgba(255,210,63,.45);transform:rotate(45deg) scale(0);pointer-events:none}
 #room.hint .spot{animation:sp 1.8s ease-out}@keyframes sp{20%{transform:rotate(45deg) scale(1)}60%{transform:rotate(45deg) scale(.8)}100%{transform:rotate(45deg) scale(0)}}
 #bag{position:absolute;left:8px;right:8px;bottom:calc(58px + env(safe-area-inset-bottom));display:flex;gap:4px;z-index:3;touch-action:none}
@@ -332,7 +333,7 @@ function used(l){l.left--;tone(330,0.05,'square',0.05);buzz(10);if(l.ok()){l.dea
  list();}
 
 // ---------- the room: tap to walk, look, take; tap something in the bag and then the place to use it ----------
-var GUN=false;                                                                   // true once the drawing of the speargun is in: then the copper gear is up on the beam
+var GUN=false;                                                                   // true once the drawing of the speargun is in: then the copper gear is up on the arch of the window
 var ITEM={fucile:['it-fucile','Il mio fucile subacqueo. Con la sicura messa, tranquilli.'],lenza:['it-lenza','La mia lenza, con l\'amo ancora attaccato. Oggi ha già lavorato.'],driver:['it-driver','Il cacciavite di nonno Erminio. Il manico ha ancora la forma della sua mano.'],oliva:['it-oliva','Un\'oliva di casa. Piena di buone intenzioni.'],olio:['it-olio','Olio nuovo. Spremuto adesso, da un falegname.'],
  g24:['gear-m','Un ingranaggio d\'acciaio. C\'è inciso <u>24</u>.','24'],g18:['gear-m','C\'è inciso <u>18</u>. Bello, ma bello non basta.','18'],g12:['gear-s','Piccolino, di rame. C\'è inciso <u>12</u>.','12'],lettere:['it-lettere','Caratteri da stampa, di piombo. Pesano <u>ognuno in modo diverso</u>.']};
 // name: x, y, w, h in px of the drawing, then what he says, in turn
@@ -355,10 +356,10 @@ var SPOT={
  rosmarino:[130,790,122,122,['Rosmarino. Sta bene su tutto, tranne che negli ingranaggi.']],
  cassetti:[0,912,282,140,[]],
  soffitto:[190,0,834,190,['Travi del \'52. Reggono la casa, il tetto e le mie opinioni.']]};
-if(GUN){SPOT.fucile=[395,650,355,80,[]];SPOT.trave=[372,130,76,72,[]];}
+if(GUN){SPOT.fucile=[395,650,355,80,[]];SPOT.trave=[198,190,78,80,[]];}
 var WRONG_USE=['Potrei. Ma poi dovrei spiegarlo a qualcuno.','No. E dire che ne ho aggiustate, di cose, in modi strani.','Questa idea la lasciamo qui, sul banco.','Non combacia. Né in teoria né in pratica.'],BOXTALK=['Ti vedo che ci pensi.','Freddo, freddo... congelato.','Una volta un tale ci ha messo tre Natali.','Io da qui non mi muovo. Stavolta.','Se mi agiti, faccio tin tin. Ma non vuol dire niente.'];
 function makeRoom(){var r=$('room');r.innerHTML='';r.style.backgroundImage='url(img/officina.webp)';B.nod=el(r,'','position:absolute;left:'+pc(860/1024)+';top:'+pc(250/1536)+';width:'+pc(28/1024)+';height:'+pc(134/1536),img('nodriver'));B.papy=el(el(r,'behind'),'','','<div>'+[1,2,3,4].map(function(i){return img('tp-'+i);}).join('')+'</div>');B.papy.id='papy';
- B.gunE=el(r,'','position:absolute;display:none;left:'+pc(400/1024)+';top:'+pc(655/1536)+';width:'+pc(345/1024),GUN?img('it-fucile'):'');B.topE=el(r,'','position:absolute;display:none;left:'+pc(383/1024)+';top:'+pc(139/1536)+';width:'+pc(54/1024),img('gear-s'));B.dots=[];Object.keys(SPOT).forEach(function(k){var s=SPOT[k];if(k==='soffitto')return;el(r,'spot','left:'+pc((s[0]+s[2]/2)/1024)+';top:'+pc((s[1]+s[3]/2)/1536));});paintRoom();}
+ B.gunE=el(r,'','position:absolute;display:none;left:'+pc(400/1024)+';top:'+pc(655/1536)+';width:'+pc(345/1024),GUN?img('it-fucile'):'');B.topE=el(r,'','position:absolute;display:none;left:'+pc(210/1024)+';top:'+pc(204/1536)+';width:'+pc(54/1024),img('gear-s'));B.dots=[];Object.keys(SPOT).forEach(function(k){var s=SPOT[k];if(k==='soffitto')return;el(r,'spot','left:'+pc((s[0]+s[2]/2)/1024)+';top:'+pc((s[1]+s[3]/2)/1536));});paintRoom();}
 function paintRoom(){B.gunE.style.display=GUN&&!B.flag.gun?'block':'none';B.topE.style.display=GUN&&!B.flag.g12?'block':'none';B.nod.style.display=B.flag.driver?'block':'none';}
 function view(z,now){B.zoom=z;B.sel=null;B.idle=0;$('box').className='sheet '+(z?'near':'far')+(now?' now':'');$('swap').innerHTML=z?'OFFICINA':'ALLA SCATOLA';$('swap').style.display=B.wrap?'none':'';if(!z){B.pto=B.px;sparkle();}bag();list();if(!now)tone(z?330:220,0.12,'triangle',0.06,z?440:165);if(z&&!B.wrap&&!now)greet(face());}
 function sparkle(){var r=$('room');r.className='';void r.offsetWidth;r.className='hint';}
@@ -385,7 +386,7 @@ function act(k){var f=B.flag,s=SPOT[k];
  if(k==='cacciavite'){if(f.driver)note('Qui sta il cacciavite di nonno Erminio. Dopo lo rimetto esattamente dov\'era.');else{f.driver=1;paintRoom();take('driver','Il <u>cacciavite di nonno Erminio</u>. Con questo in mano, il lavoro viene sempre meglio.');}}
  else if(k==='ulivo'){if(f.olio)note('Basta olive. Ho già dato.');else if(B.inv.indexOf('oliva')>=0)note('Una mi basta. Non devo fare un\'insalata.');else take('oliva','L\'ulivo entra dal tetto. Io dico che è arredamento. Una <u>oliva</u> la prendo.');}
  else if(k==='fucile'){if(f.gun)note('Il chiodo del fucile. Si sente solo.');else{f.gun=1;paintRoom();take('fucile','Il mio <u>fucile subacqueo</u>. D\'inverno sta appeso, ma tiene gli occhi aperti.');}}
- else if(k==='trave'){note(f.g12?'Lassù ora ci sono solo ragnatele.':B.look.tr?'La scala l\'ho prestata. Nel 2004.':'Sulla trave luccica qualcosa. Troppo in alto, anche per me.');B.look.tr=1;}
+ else if(k==='trave'){note(f.g12?'Sopra l\'arco ora ci sono solo ragnatele.':B.look.tr?'La scala l\'ho prestata. Nel 2004.':'Sopra l\'arco della finestra <u>luccica</u> qualcosa. Troppo in alto, anche per me.');B.look.tr=1;}
  else if(k==='vaso'){if(GUN?f.g18:f.g12)note('Vuoto. Finalmente anche lui può dormire.');else note(B.look.vaso?'La mano non ci passa. E romperlo no: qui dentro le cose <u>si aggiustano</u>.':'Un vaso. Dentro qualcosa fa <u>tin tin</u>.');B.look.vaso=1;}
  else if(k==='cassetti'){if(GUN&&!f.cas){f.cas=1;save();note('La cassapanca di mia madre. Primo cassetto: una Settimana Enigmistica finita, a penna. Il <u>secondo</u> è incastrato.');}else if(!GUN&&!f.g18){f.g18=1;take('g18','La cassapanca di mia madre. Primo cassetto: una Settimana Enigmistica, finita a penna, e un <u>ingranaggio</u>. Il secondo è incastrato.');}else if(!f.let)note(B.look.cas>1?'Il cassetto di sotto è gonfio. Il legno, con l\'umido, si offende.':'Il secondo cassetto non scorre. Tirare forte? No: poi mi resta in mano il pomello.');else note('Vuoti tutti e due. Miracolo di Natale.');B.look.cas=(B.look.cas||0)+1;}
  else if(k==='gerani'&&f.g24)note('Scusate il disturbo, ragazzi.');
