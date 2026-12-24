@@ -373,7 +373,11 @@ function cell(k){var g=E.p.grid,n=g.length,r=E.rows[E.r],x=E.i,miss=0,wrong=0;E.
  function step(d){if(E.down)E.r=clamp(E.r+d,0,n-1);else E.i=clamp(E.i+d,0,n-1);}
  if(k==='!'){E.rows.forEach(function(q,y){q.c.forEach(function(c,z){q.err[z]=c&&c!==g[y][z]?1:0;wrong+=q.err[z];if(!c)miss++;});});E.msg=wrong?(wrong===1?'Una casella da rivedere.':wrong+' caselle da rivedere.'):miss===n*n?'La griglia è ancora vuota!':'Tutto giusto, fin qui.';if(wrong)SFX.bump();else SFX.ok();}
  else if(k==='<'){if(!r.c[x]||r.tip[x]){step(-1);r=E.rows[E.r];x=E.i;}if(!r.tip[x])r.c[x]='';r.err[x]=0;SFX.blip();}
- else if(k==='?'){if(r.c[x]!==g[E.r][x]){r.c[x]=g[E.r][x];SC.tips++;SFX.star(3);}r.tip[x]=1;r.err[x]=0;}
+ else if(k==='?'){   // Edi writes the whole word under the cursor, with the black squares that close it; if it is already right, the next one that is not
+  var y=E.r,w=null,k2,right=function(q){return E.rows[q[0]].c[q[1]]===g[q[0]][q[1]];},word=function(y,x){var W=[[y,x]],dy=E.down?1:0,dx=1-dy;if(g[y][x]==='#')return W;
+   [-1,1].forEach(function(d){for(var a=y+dy*d,b=x+dx*d;a>=0&&b>=0&&a<n&&b<n;a+=dy*d,b+=dx*d){W.push([a,b]);if(g[a][b]==='#')break;}});return W;};
+  for(k2=0;k2<n*n&&!w;k2++){var at=E.down?((x*n+y)+k2)%(n*n):((y*n+x)+k2)%(n*n),cy=E.down?at%n:Math.floor(at/n),cx2=E.down?Math.floor(at/n):at%n,t=word(cy,cx2);if(!t.every(right)){w=t;E.r=cy;E.i=cx2;}}
+  if(w){w.forEach(function(q){var R=E.rows[q[0]];R.c[q[1]]=g[q[0]][q[1]];R.tip[q[1]]=1;R.err[q[1]]=0;});SC.tips++;SFX.star(3);}}
  else{if(!r.tip[x]){r.c[x]=k;r.err[x]=0;}SFX.blip();step(1);}
  var full=E.rows.every(function(q){return q.c.every(Boolean);});
  if(E.rows.every(function(q,y){return q.c.join('')===g[y];})){E.rows.forEach(function(q){q.ok=true;});solved();}
