@@ -299,7 +299,7 @@ function finale(){B.busy=true;note('<u>Babacia</u>! Lo sapevo. Dal primo bigliet
 var NOTE=[0.498,0.576];                                                            // centre of the paper note in aperta.webp
 function opened(){forget();scene='open';var o=$('open'),k=Math.max(W/1024,H/1536);o.style.backgroundImage='url(img/aperta.webp)';o.style.display='block';$('card').style.left=W/2+(NOTE[0]-0.5)*1024*k+'px';$('card').style.top=H/2+(NOTE[1]-0.5)*1536*k+'px';$('white').style.opacity=0;
  var L=[['PAPY','Tutto questo lavoro... ed è vuota?'],['IL PACCO','Vuota? C\'è un appuntamento: <u>molo di Masua, 25 dicembre</u>.'],['PAPY','Al molo? A fare che?'],['IL PACCO','La <u>missione di Babacia</u>. Esci dall\'officina e vai al molo: '+(xmas()?'<u>è già aperto</u>!':'<u>si sblocca domani</u>.')+' Io ero solo l\'antipasto.']],i=0,t0=0;function nx(){if(i>=L.length){o.style.display='none';o.onclick=null;end();return;}$('says').innerHTML=who(L[i++]);tone(520,0.05,'square',0.04);t0=NOW;}nx();o.onclick=function(){if(NOW-t0>0.6)nx();};}
-function end(){scene='fin';try{localStorage.setItem('papy-fatto','1');}catch(e){}door();$('score').innerHTML='Grado: MASTRO PAPY.';$('fin').style.display='block';$('fin').className='sheet';void $('fin').offsetWidth;$('fin').className='sheet on';seq([196,0,196,0,262],180);}
+function end(){scene='fin';door();$('score').innerHTML='Grado: MASTRO PAPY.';$('fin').style.display='block';$('fin').className='sheet';void $('fin').offsetWidth;$('fin').className='sheet on';seq([196,0,196,0,262],180);}
 $('go').onclick=function(){this.href='https://wa.me/?text='+encodeURIComponent('Babacia, la scatola \u00e8 aperta!\n\nDentro c\'era un appuntamento: molo di Masua, 25 dicembre. Ci sarò.\n\nPapy');};
 $('again').onclick=function(){$('fin').style.display='none';intro();};
 
@@ -319,11 +319,10 @@ function intro(){start(null);B.busy=true;var i=0,t0=0,P=$('panel');P.className='
  function nx(){if(i>=STORY.length){out();return;}var l=STORY[i++];$('note').innerHTML=who(l);B.force=l[2];B.to=B.px=l[3];if(l[4]){hop();tone(300,0.12,'square',0.05,620);}else tone(520,0.05,'square',0.04);t0=NOW;}
  function tap(e){if(e.target.closest('#mute,#skip'))return;e.preventDefault();audio();if(e.target.id==='skipi')out();else if(NOW-t0>0.35)nx();}
  $('stand').className='';app.addEventListener('pointerdown',tap);nx();}
-function done(){try{return localStorage.getItem('papy-fatto')==='1';}catch(e){return false;}}
 function start(o){scene='box';$('title').style.display='none';B={st:o?o.st:0,inv:o?o.inv.filter(function(k){return ITEM[k];}):[],got:o?o.got:{},look:{},sel:null,px:330,to:330,dir:1,t:0,hold:0,pose:1,idle:0,n:0,no:0,tip:{},names:false,busy:false};make();names();
  if(o)note('Dove eravamo rimasti? Ah sì: chi mi ha mandato <u>questo pacco</u>?');else{note('Bella officina. Allora, maestro: <u>scartami</u>. Dentro c\'è scritto chi mi manda. Più o meno.',true);}
  paint();$('stand').className=o?'':'hop';layout();if(!o){seq([392,523,392,659],120);}}
-app.addEventListener('pointerdown',function(e){if(scene==='title'&&!left&&!e.target.closest('#mute,#skip,a')){e.preventDefault();audio();scene='wait';setTimeout(function(){var o=saved();if(!o&&done()&&!xmas()){$('title').style.display='none';end();}else if(o)start(o);else intro();},250);}});
+app.addEventListener('pointerdown',function(e){if(scene==='title'&&!left&&!e.target.closest('#mute,#skip,a')){e.preventDefault();audio();scene='wait';setTimeout(function(){var o=saved();if(o)start(o);else intro();},250);}});
 document.addEventListener('contextmenu',function(e){e.preventDefault();});
 // iPhone: sound may only start when the finger lifts (not on pointerdown), and a drag must never move the page itself
 ['touchend','click'].forEach(function(n){window.addEventListener(n,function(){if(!muted)audio();},true);});
