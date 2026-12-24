@@ -41,6 +41,7 @@ body{font-family:P2,monospace;color:#fff;-webkit-user-select:none;user-select:no
 .lb{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:700 11px/1 system-ui,-apple-system,sans-serif;padding:3px 5px;border-radius:8px;background:rgba(16,20,51,.88);border:1.5px solid #9fb0ff;color:#fff;pointer-events:none;z-index:3;display:none}
 #room.all .lb{display:block}.lb.gone{display:none!important}
 .ring{position:absolute;aspect-ratio:1;border:5px solid #ffd23f;border-radius:50%;box-shadow:0 0 0 3px #101433,0 0 22px #ffd23f;animation:rg .7s ease-in-out infinite alternate;pointer-events:none;transform:translate(-50%,-50%);z-index:2}@keyframes rg{to{transform:translate(-50%,-50%) scale(1.2)}}
+.glow{transform:translate(-50%,-50%);width:auto!important;font:26px/1 sans-serif;color:#fff6c0;text-shadow:0 0 8px #ffd23f,0 0 3px #b3202a;animation:gw .9s ease-in-out infinite alternate;pointer-events:none;z-index:2}@keyframes gw{from{opacity:.25;transform:translate(-50%,-50%) scale(.6)}to{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(40deg)}}
 .shine{animation:sh 1.1s ease-in-out infinite alternate}@keyframes sh{to{filter:brightness(1.7) drop-shadow(0 0 7px #ffe27a)}}
 @keyframes pp{0%{transform:translate(-50%,-50%) scale(.3)}}
 /* the box on the bench */
@@ -181,14 +182,14 @@ function front(st){var s='',i,X=[[5,20],[76,20],[5,60],[76,60]];
  return s;}
 function cube(){var c=$('cube');if(!c)return;var s=300*K,t=$('stand');t.style.width=t.style.height=s+'px';c.className=B.st?'':'wr';c.innerHTML='';
  ['rotateY(0deg)','rotateY(90deg)','rotateX(90deg)'].forEach(function(r,i){var f=el(c,'fc','width:'+s+'px;height:'+s+'px;left:'+-s/2+'px;top:'+-s/2+'px;transform:'+r+' translateZ('+s/2+'px)');if(!i)el(f,'face','',front(B.st));});c.style.transform='translateZ('+-s/2+'px) rotateX(-9deg) rotateY(-24deg)';}
-function paint(){var g=B.got;B.e.nod.style.display='block';B.e.gun.style.display=g.gun?'none':'block';B.e.line.style.display=g.line?'none':'block';B.e.olive.style.display=g.olive?'none':'block';B.e.gear.style.display=g.shot?'none':'block';
+function paint(){var g=B.got;B.e.nod.style.display='block';B.e.gun.style.display=g.gun?'none':'block';B.e.line.style.display=g.line?'none':'block';B.e.olive.style.display=g.olive?'none':'block';B.e.gear.style.display=g.shot?'none':'block';B.e.glow.style.display=g.shot&&!g.gear?'block':'none';
  ['gun','line','olive'].forEach(function(k){B.lb[k].className='lb'+(g[k]?' gone':'');});B.lb.gear.className='lb'+(g.shot?' gone':'');B.lb.box.textContent=B.st?'Scatola':'Pacco';cube();bag();}
 function bag(){var h='',i,k;for(i=0;i<5;i++){k=B.inv[i];h+=k?'<div class="slot'+(B.sel===k?' on':'')+'" data-k="'+k+'">'+img(ITEM[k][0])+'<span>'+ITEM[k][1]+'</span></div>':'<div class="slot no"></div>';}
  $('row').innerHTML=h;$('goal').textContent=GOAL[B.st];}
 $('show').onclick=function(){audio();if(!B)return;B.names=!B.names;names();};$('help').onclick=function(){if(B)help();};
 function names(){$('room').className=B.names?'all':'';$('show').className=B.names?'':'off';}
 function make(){var r=$('room');r.innerHTML='';B.e={};B.lb={};B.e.nod=el(r,'at',at(860,250,28,134),img('nodriver'));B.papy=el(el(r,'behind'),'','','<div>'+[1,2,3,4].map(function(i){return img('tp-'+i);}).join('')+'</div>');B.papy.id='papy';
- B.e.gun=el(r,'at',at(400,655,345),img('it-fucile'));B.e.gear=el(r,'at shine',at(172,262,74),img('gear-m'));B.e.line=el(r,'at',at(790,1075,150),img('it-lenza'));B.e.olive=el(r,'at',at(205,1075,105),img('it-oliva'));var t=el(r,'','left:'+pc(362/1024)+';top:'+pc(908/1536));t.id='stand';t.style.position='absolute';el(t).id='cube';
+ B.e.gun=el(r,'at',at(400,655,345),img('it-fucile'));B.e.gear=el(r,'at shine',at(172,262,74),img('gear-m'));B.e.glow=el(r,'at glow',at(66,768,60),'&#10022;');B.e.line=el(r,'at',at(790,1075,150),img('it-lenza'));B.e.olive=el(r,'at',at(205,1075,105),img('it-oliva'));var t=el(r,'','left:'+pc(362/1024)+';top:'+pc(908/1536));t.id='stand';t.style.position='absolute';el(t).id='cube';
  Object.keys(SPOT).forEach(function(k){var s=SPOT[k];B.lb[k]=el(r,'lb','left:'+pc(s[5]/1024)+';top:'+pc(s[6]/1536),s[4]);});}
 function ring(k){if(B.ring)B.ring.remove();B.ring=null;if(!k)return;var s=SPOT[k];B.ring=el($('room'),'ring','left:'+pc((s[0]+s[2]/2)/1024)+';top:'+pc((s[1]+s[3]/2)/1536)+';width:'+pc(Math.max(130,Math.min(s[2],s[3])+30)/1024));}
 // ---------- help: says what to do and shows where ----------
@@ -228,7 +229,7 @@ function act(k){var s=SPOT[k],g=B.got;ring();
  if(k==='olive')return g.olive?note('Il mio banco. Ogni graffio è un lavoro finito.'):take('olive','Un rametto di olive. L\'ulivo entra dal tetto e semina sul banco: io dico che è arredamento.');
  if(k==='line')return g.line?note('Il mio banco. Pulito così non lo rivedrete mai più.'):take('line');
  if(k==='gun')return g.gun?note('Il chiodo del fucile. Si sente solo.'):take('gun');
- if(k==='gear')return note(g.shot?'Sopra la finestra ora ci sono solo ragnatele.':'Lassù <u>luccica</u> qualcosa di rotondo. Troppo in alto. E la scala l\'ho prestata nel 2004.');
+ if(k==='gear')return note(g.shot?(g.gear?'Sopra la finestra ora ci sono solo ragnatele.':'Non è più qui: è caduto <u>nel vaso</u>, proprio sotto.'):'Lassù <u>luccica</u> qualcosa di rotondo. Troppo in alto. E la scala l\'ho prestata nel 2004.');
  if(k==='vase')return note(g.gear?'Vuoto. Finalmente può dormire anche lui.':g.shot?'Fa <u>tin tin</u>. La mano non ci passa, e romperlo no: qui dentro le cose si aggiustano.':'Un vaso dal collo stretto. Dentro c\'è aria di ottima qualità.');
  if(k==='clamp')return note('I morsetti. Stringono qualsiasi cosa, senza discutere, fino all\'ultima goccia.');
  if(k==='chest')return note(g.driver?'La cassapanca di mia madre. È rimasta solo una Settimana Enigmistica, finita. A penna.':'La cassapanca di mia madre, con le cose di famiglia. Il cassetto è <u>gonfio d\'umido</u> e non scorre. A forza no: è più vecchia di me.');
@@ -241,8 +242,10 @@ function use(it,k){var g=B.got;ring();
  else if(k==='gear'&&it==='gun'&&!g.shot)return shot();
  else if(k==='vase'&&it==='line'&&g.shot&&!g.gear){drop('line');return take('gear','Piano... piano... abboccato! Un <u>ingranaggio</u>. Pesca d\'altura, in salotto.');}
  note(wrong(it,k));}
-function shot(){B.busy=true;note('Fermo... respiro...');setTimeout(function(){tone(900,0.12,'square',0.08,120);buzz(40);var e=B.e.gear;e.className='at';e.style.transition='transform .75s ease-in';e.style.transform='translate('+-143*K+'px,'+505*K+'px) rotate(500deg) scale(.6)';note('PAC!');
- setTimeout(function(){B.busy=false;drop('gun');B.got.shot=1;save();paint();tone(1500,0.08,'triangle',0.09);setTimeout(function(){tone(1900,0.1,'triangle',0.08);},130);note('PAC! Preso... ed è caduto dritto <u>nel vaso</u>. Tin, tin. Nessun pesce è rimasto ferito.');},800);},800);}
+// nobody must think the gear is lost: a picture says where it went, and the vase glitters until he fishes it out
+function fell(){var z=$('zoom');z.innerHTML='<div id="got"><small>TIN! TIN!</small>'+img('gear-m')+'<b>L\'ingranaggio è caduto nel vaso</b><small>tocca per continuare</small></div>';z.style.display='block';}
+function shot(){B.busy=true;note('Fermo... respiro...');setTimeout(function(){tone(900,0.12,'square',0.08,120);buzz(40);var e=B.e.gear;e.className='at';e.style.transition='transform .75s ease-in';e.style.transform='translate('+-143*K+'px,'+505*K+'px) rotate(500deg) scale(.4)';note('PAC!');
+ setTimeout(function(){B.busy=false;drop('gun');B.got.shot=1;save();paint();tone(1500,0.08,'triangle',0.09);setTimeout(function(){tone(1900,0.1,'triangle',0.08);},130);note('PAC! Preso... ed è caduto dritto <u>nel vaso</u>. Tin, tin. Nessun pesce è rimasto ferito.');fell();},800);},800);}
 function box(using){var st=B.st,n=NEED[st],f;
  if(st===4){note('Una sciarada! Questo è il <u>mio</u> campo.');ask();return;}
  if(st===0){f=big(0);B.busy=true;note('Via la carta!');tone(1200,0.5,'sawtooth',0.05,200);$('big').className='';setTimeout(function(){$('big').style.backgroundImage='';$('big').innerHTML='<div class="face">'+front(1)+'</div><div class="tear" style="position:absolute;inset:0;background:url(img/wrap.webp) center/100% 100%"></div>';},350);next(1,1300,'Una scatola di legno, chiusa con <u>quattro viti</u> d\'ottone. Fatta da uno bravo.');return;}
