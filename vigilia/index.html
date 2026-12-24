@@ -39,7 +39,7 @@ body{font-family:P2,monospace;color:#fff;-webkit-user-select:none;user-select:no
 .behind{position:absolute;left:0;right:0;top:0;height:68.45%;overflow:hidden;pointer-events:none}
 #papy,#papy div{position:absolute;bottom:0;width:0;height:0}#papy div{left:0}#papy img{position:absolute;left:0;transform:translateX(-50%);display:none}
 .lb{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:700 11px/1 system-ui,-apple-system,sans-serif;padding:3px 5px;border-radius:8px;background:rgba(16,20,51,.88);border:1.5px solid #9fb0ff;color:#fff;pointer-events:none;z-index:3;display:none}
-#room.all .lb,.lb.one{display:block}.lb.gone{display:none!important}
+#room.all .lb{display:block}.lb.gone{display:none!important}
 .ring{position:absolute;aspect-ratio:1;border:5px solid #ffd23f;border-radius:50%;box-shadow:0 0 0 3px #101433,0 0 22px #ffd23f;animation:rg .7s ease-in-out infinite alternate;pointer-events:none;transform:translate(-50%,-50%);z-index:2}@keyframes rg{to{transform:translate(-50%,-50%) scale(1.2)}}
 .shine{animation:sh 1.1s ease-in-out infinite alternate}@keyframes sh{to{filter:brightness(1.7) drop-shadow(0 0 7px #ffe27a)}}
 @keyframes pp{0%{transform:translate(-50%,-50%) scale(.3)}}
@@ -141,12 +141,12 @@ var SPOT={
  finestra:[30,365,220,320,'Finestra',140,520,['La torre, il mare, l\'ultima luce. Quarant\'anni che la guardo e non si è ancora stancata lei.','Fuori non c\'è nessuno. Il postino, a quest\'ora, nega tutto.']],
  gerani:[0,540,160,165,'Gerani',75,640,['I miei gerani. L\'ulivo entra dal tetto e semina olive sul banco, loro no. Loro il pacco l\'avrebbero già aperto. Ma non hanno le mani.']],
  seghe:[312,275,135,280,'Seghe',378,430,['La sega grande è per i lavori grandi. Ma segare un regalo, no: un po\' di rispetto.']],
- chiavi:[458,285,92,160,'Chiavi inglesi',508,345,['Con queste ho aggiustato tutto, tranne la politica. Ma qui non c\'è un bullone nemmeno a pagarlo.']],
- lampada:[562,150,162,178,'Lampada',643,290,['L\'ho aggiustata tre volte. La quarta si è aggiustata da sola, per paura.']],
+ chiavi:[458,285,92,160,'Chiavi inglesi',508,345,['Le mie chiavi inglesi. Con queste ho aggiustato tutto, tranne la politica. Ma qui non c\'è un bullone nemmeno a pagarlo.']],
+ lampada:[562,150,162,178,'Lampada',643,290,['La lampada. L\'ho aggiustata tre volte. La quarta si è aggiustata da sola, per paura.']],
  corda:[708,270,122,265,'Corda',768,500,['Corda da barca. Per legare il pacco, se fa ancora lo spiritoso.']],
- morse:[912,285,110,195,'Morse',972,345,['Le presto solo a chi le riporta. Quindi a nessuno.']],
- pialle:[758,470,245,200,'Pialle',880,600,['Una per il legno e una per i discorsi lunghi. Di piallare un regalo non se ne parla.']],
- assi:[915,690,109,360,'Assi',965,820,['Castagno, pino e "questo prima o poi mi serve". Prima o poi. Non oggi.']],
+ morse:[912,285,110,195,'Morse',972,345,['Le mie morse rosse. Le presto solo a chi le riporta. Quindi a nessuno.']],
+ pialle:[758,470,245,200,'Pialle',880,600,['Due pialle: una per il legno e una per i discorsi lunghi. Di piallare un regalo non se ne parla.']],
+ assi:[915,690,109,360,'Assi',965,820,['Assi di castagno, di pino e di "questo prima o poi mi serve". Prima o poi. Non oggi.']],
  rosmarino:[130,770,122,125,'Rosmarino',195,850,['Rosmarino. Sta bene su tutto, tranne che sui pacchi.']]};
 // The Christmas card opens by itself at midnight between December 24 and 25, Italian time (and stays open). The card's page has the same line.
 var OPENS=Date.UTC(2026,11,24,23,0,0);
@@ -259,9 +259,8 @@ $('scene').addEventListener('pointerdown',function(e){if(scene!=='box'||e.target
  if($('zoom').style.display==='block'){var b=e.target.closest('#big');if(b&&$('ask'))return;var it0=B.sel;if(b&&it0){B.sel=null;bag();closeUp();use(it0,'box');return;}closeUp();return;}
  var r=$('room').getBoundingClientRect(),x=(e.clientX-r.left)/K,y=(e.clientY-r.top)/K,k,best=null,ba=1e9;
  for(k in SPOT){var s=SPOT[k],d=Math.max(s[0]-x,0,x-s[0]-s[2])+Math.max(s[1]-y,0,y-s[1]-s[3]),l=s[4]?Math.abs(x-s[5])<95&&Math.abs(y-s[6])<34&&B.names&&B.lb[k].className!=='lb gone':0,m=MAIN.indexOf(k)>=0,lim=m?30:6;if(!l&&d>lim)continue;var v=(l?-1e6:0)+d*400+(m?0:3e4)+s[2]*s[3]/10;if(v<ba){ba=v;best=k;}}
- if(B.sel&&best){var it=B.sel;B.sel=null;bag();one(best);go(best,function(){use(it,best);});return;}
- if(!best){go(null,null,x);return;}tone(420,0.05,'square',0.04);one(best);go(best,function(){act(best);});});
-function one(k){var l=B.lb[k];if(l.className!=='lb')return;l.className='lb one';setTimeout(function(){if(l.className==='lb one')l.className='lb';},1800);}
+ if(B.sel&&best){var it=B.sel;B.sel=null;bag();go(best,function(){use(it,best);});return;}
+ if(!best){go(null,null,x);return;}tone(420,0.05,'square',0.04);go(best,function(){act(best);});});
 var NO=['Potrei. Ma poi dovrei spiegarlo a qualcuno.','No. E dire che ne ho aggiustate, di cose, in modi strani.','Questa idea la lasciamo qui, sul banco.','Non combacia. Né in teoria né in pratica.'];
 function wrong(it,k){var g=B.got;
  if(it==='gun')return{wine:'Sparare al Cannonau? Mai. MAI.',box:'Al pacco no. È un regalo. E poi si offende.',vase:'Così il vaso diventa un puzzle. Di puzzle ne ho già uno.',finestra:'Da qui prendo giusto il traghetto.'}[k]||'Abbassiamo le armi. È Natale.';
@@ -292,7 +291,7 @@ $('again').onclick=function(){$('fin').style.display='none';start(null);};
 
 // ---------- start and loop ----------
 function done(){try{return localStorage.getItem('papy-fatto')==='1';}catch(e){return false;}}
-function start(o){scene='box';$('title').style.display='none';B={st:o?o.st:0,inv:o?o.inv.filter(function(k){return ITEM[k];}):[],got:o?o.got:{},look:{},sel:null,px:330,to:330,dir:1,t:0,hold:0,pose:1,idle:0,n:0,no:0,tip:{},names:true,busy:false};make();names();
+function start(o){scene='box';$('title').style.display='none';B={st:o?o.st:0,inv:o?o.inv.filter(function(k){return ITEM[k];}):[],got:o?o.got:{},look:{},sel:null,px:330,to:330,dir:1,t:0,hold:0,pose:1,idle:0,n:0,no:0,tip:{},names:false,busy:false};make();names();
  if(o)note('Dove eravamo rimasti? Tocca le cose per guardarle.');else{note('Ciao ciao, Papy! Scommetti che <u>non riesci ad aprirmi</u>? Toccami, se hai coraggio!',true);}
  paint();$('stand').className=o?'':'hop';layout();if(!o){seq([392,523,392,659],120);}}
 app.addEventListener('pointerdown',function(e){if(scene==='title'&&!left&&!e.target.closest('#mute,#skip,a')){e.preventDefault();audio();scene='wait';setTimeout(function(){var o=saved();if(!o&&done()&&!xmas()){$('title').style.display='none';end();}else start(o);},250);}});
