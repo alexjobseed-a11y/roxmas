@@ -37,8 +37,23 @@ body{font-family:P2,monospace;color:#fff;-webkit-user-select:none;user-select:no
 #mute{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;width:40px;height:40px;font-family:P2,monospace;font-size:10px;color:#fff;background:#101433;border:3px solid #fff;z-index:9}
 .btn{display:block;width:100%;font-family:P2,monospace;font-size:11px;line-height:1.6;text-align:center;text-decoration:none;color:#fff;background:#101433;border:4px solid #fff;box-shadow:0 0 0 4px #101433;padding:12px 10px;cursor:pointer}
 .sheet{position:absolute;inset:0;display:none;z-index:7;overflow-y:auto;touch-action:pan-y}
-#box{background:#1c1428 center bottom/cover no-repeat;overflow:hidden;touch-action:none}
-#note{position:absolute;left:10px;right:58px;top:calc(10px + env(safe-area-inset-top));min-height:52px;padding:9px 10px;background:#101433;border:3px solid #fff;font-size:10px;line-height:1.7}
+#box{background:#1c1428;overflow:hidden;touch-action:none}
+#room{position:absolute;left:0;bottom:0;background:center/100% 100%;transform-origin:0 100%;transition:filter .35s}
+#box.near #room{filter:brightness(.62) saturate(.85)}#box.near #papy,#box.far .nav{display:none}
+#box.far #view{pointer-events:none}#view{transition:transform .38s cubic-bezier(.3,.8,.4,1)}#box.far #view{transition:none}#box.now #view{transition:none}
+.behind{position:absolute;left:0;right:0;top:0;height:68.45%;overflow:hidden;pointer-events:none}#papy{position:absolute;bottom:0;width:0;height:0}#papy div{position:absolute;left:0;bottom:0;width:0;height:0}#papy img{position:absolute;left:0;transform:translateX(-50%);display:none}
+.spot{position:absolute;width:14px;height:14px;margin:-7px;background:#ffe9a0;box-shadow:0 0 0 3px rgba(255,210,63,.45);transform:rotate(45deg) scale(0);pointer-events:none}
+#room.hint .spot{animation:sp 1.8s ease-out}@keyframes sp{20%{transform:rotate(45deg) scale(1)}60%{transform:rotate(45deg) scale(.8)}100%{transform:rotate(45deg) scale(0)}}
+#bag{position:absolute;left:8px;right:8px;bottom:calc(58px + env(safe-area-inset-bottom));display:flex;gap:4px;z-index:3;touch-action:none}
+.slot{position:relative;flex:1 1 0;height:46px;background:rgba(16,20,51,.93);border:2px solid #6a72b8;display:flex;align-items:center;justify-content:center}.slot img{max-width:86%;max-height:86%;pointer-events:none}.slot.on{border-color:#ffd23f;background:#5a4a12}
+.slot span{position:absolute;right:2px;bottom:2px;font:8px/1 P2,monospace;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
+.pin,b.pin{display:inline-block;border-radius:50%;background:#2a1408;border:2px solid #c9962e}.pin.on{background:#7cf27c;box-shadow:0 0 8px #7cf27c}#list b.pin{width:12px;height:12px;margin:0 3px;vertical-align:-1px}
+.hole{width:12.5%;height:12.5%;margin:-6.25% 0 0 -6.25%;border-radius:50%;background:#160a04;box-shadow:inset 0 3px 0 #000,0 0 0 2px #7a5420}
+.hand{left:44.5%;top:7%;width:11%;height:43%;background:#ffd23f;border:1px solid #101433}
+.num{display:flex;align-items:center;justify-content:center}.num img{object-fit:cover;border-radius:50%}.num span{position:relative;font:700 calc(var(--s)*.1)/1 Georgia,serif;color:#3a2206}
+.tl.gold{filter:brightness(1.25) drop-shadow(0 0 4px #ffd23f)}.tl.empty{opacity:.35}
+u.do{display:inline-block;margin-top:2px;padding:7px 10px;background:#ffd23f;color:#101433;text-decoration:none}
+#note{position:absolute;z-index:4;left:10px;right:58px;top:calc(10px + env(safe-area-inset-top));min-height:52px;padding:9px 10px;background:#101433;border:3px solid #fff;font-size:10px;line-height:1.7}
 #note b{font-weight:400;color:#8fd0ff}#note b.p{color:#ff8a8a}
 #view{position:absolute;left:0;right:0;perspective:1100px}
 #view::before{content:'';position:absolute;left:50%;top:50%;width:calc(var(--s)*1.24);height:calc(var(--s)*.15);margin:calc(var(--s)*.51) 0 0 calc(var(--s)*-.62);background:radial-gradient(closest-side,rgba(30,8,4,.75),rgba(30,8,4,0))}
@@ -61,16 +76,16 @@ body{font-family:P2,monospace;color:#fff;-webkit-user-select:none;user-select:no
 .tl.nail span{color:#8a1a10}.tl.sel{filter:brightness(1.35) drop-shadow(0 0 5px #ffd23f);z-index:3}
 .dot{width:9%;height:9%;margin-left:-4.5%;border-radius:50%;background:#ffd23f;border:3px solid #101433}
 .up{width:0;height:0;border:calc(var(--s)*.022) solid transparent;border-top-color:#7cf27c;margin-left:calc(var(--s)*-.022)}
-#list button{font:9px/1 P2,monospace;color:#101433;background:#ffd23f;border:0;padding:8px;float:right;margin-left:8px}#list em{font-style:normal;color:#ffd23f;font-weight:700}
+#list button{font:9px/1 P2,monospace;color:#101433;background:#ffd23f;border:0;height:30px;padding:0 10px;float:right;margin-left:8px}#list em{font-style:normal;color:#ffd23f;font-weight:700}
 #help.now{background:#b3202a;animation:bl 1s steps(1) 6}
 .ok .wl span{color:#14702a}
 #bub{border-radius:50%;background:radial-gradient(circle at 40% 30%,#fff,#e9ffd8 40%,#a9d690);border:2px solid #55803c;box-shadow:0 0 0 1px rgba(255,255,255,.5)}
 .mk{width:3px;background:#1d3a12}
 .sb{left:50%;transform:translateX(-50%);white-space:nowrap;font-family:P2,monospace;font-size:9px;line-height:1.5;color:#101433;background:#ffd23f;border:3px solid #101433;padding:9px 10px;cursor:pointer}
 .nav{position:absolute;width:52px;height:44px;bottom:calc(8px + env(safe-area-inset-bottom));font:700 26px/1 Georgia,serif;color:#101433;background:#ffd23f;border:3px solid #101433;z-index:2}
-#list{position:absolute;left:10px;right:10px;bottom:calc(60px + env(safe-area-inset-bottom));background:rgba(16,20,51,.93);border:3px solid #ffd23f;padding:8px 10px;font:15px/1.38 Georgia,'Times New Roman',serif;color:#fff;display:none}
+#list{position:absolute;left:8px;right:8px;bottom:calc(108px + env(safe-area-inset-bottom));height:34px;background:rgba(16,20,51,.93);border:2px solid #ffd23f;padding:0 0 0 10px;font:9px/30px P2,monospace;color:#fff;display:none}
 #list i{color:#8a90c4}
-#help{position:absolute;left:66px;right:66px;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;height:44px;padding:0;font-size:9px}
+#help,#swap{box-shadow:none;position:absolute;left:calc(50% + 2px);right:64px;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;height:44px;padding:0;font-size:8px}#swap{left:64px;right:calc(50% + 2px);background:#b3202a}#box.far #swap{left:8px}#box.far #help{right:8px}
 #cube.shk{animation:ck .12s linear infinite}@keyframes ck{25%{margin-left:-4px}75%{margin-left:4px}}
 #white{position:absolute;inset:0;background:#fff0b8;opacity:0;pointer-events:none;transition:opacity .9s;z-index:8}
 #open{background:#0b0a1c center/cover no-repeat}
@@ -94,8 +109,8 @@ body{font-family:P2,monospace;color:#fff;-webkit-user-select:none;user-select:no
   <div id="hud"></div>
   <div id="hint"></div>
   <div id="dlg"><b>PAPY</b><span id="tx"></span><i>&#9660;</i></div>
-  <div class="sheet" id="box"><div id="view"><div id="cube"></div></div><button class="nav" id="nl" style="left:6px" aria-label="Gira a sinistra">&lsaquo;</button><button class="nav" id="nr" style="right:6px" aria-label="Gira a destra">&rsaquo;</button>
-    <div id="list"></div><div id="note"></div><button class="btn" id="help">UN AIUTINO</button></div>
+  <div class="sheet" id="box"><div id="room"></div><div id="view"><div id="cube"></div></div><button class="nav" id="nl" style="left:6px" aria-label="Gira a sinistra">&lsaquo;</button><button class="nav" id="nr" style="right:6px" aria-label="Gira a destra">&rsaquo;</button>
+    <div id="list"></div><div id="note"></div><div id="bag"></div><button class="btn" id="swap">OFFICINA</button><button class="btn" id="help">AIUTINO</button></div>
   <div class="sheet" id="open"><div id="card">25.12</div><div id="says"></div></div>
   <div id="white"></div>
   <div class="sheet" id="fin">
@@ -122,7 +137,7 @@ function buzz(m){if(!muted&&navigator.vibrate){try{navigator.vibrate(m);}catch(e
 $('mute').onclick=function(){muted=!muted;this.innerHTML=muted?'&times;':'&#9834;';if(!muted)audio();};
 
 // ---------- canvas and sprites (Ale's drawings, only cut out) ----------
-var W=0,H=0,DPR=1,SP={},LIST=['bg-masua','tp-1','tp-2','tp-3','tp-4','tg-1','tg-2','tg-3','tg-4','officina','aperta','wood','wrap','screw','gear-l','gear-m','gear-s','crank','level','plate','wheel'],left=LIST.length;
+var W=0,H=0,DPR=1,SP={},LIST=['bg-masua','tp-1','tp-2','tp-3','tp-4','tg-1','tg-2','tg-3','tg-4','officina','aperta','wood','wrap','screw','gear-l','gear-m','gear-s','crank','level','plate','wheel','it-lenza','it-driver','it-oliva','it-olio','it-lettere','nodriver'],left=LIST.length;
 function resize(){W=app.clientWidth;H=app.clientHeight;DPR=Math.min(window.devicePixelRatio||1,3);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);}
 window.addEventListener('resize',resize);
 function loaded(){left--;$('tap').textContent=left>0?'CARICO... '+Math.round(100*(1-left/LIST.length))+'%':'TOCCA PER INIZIARE';}
@@ -271,51 +286,125 @@ function draw(dt){var vw,mid,b=SP['bg-masua'],p=G.p,ti=scene==='title',st=G.st;K
  if(G.flash>0.01&&!open){cx.fillStyle='rgba(255,240,180,'+G.flash*0.3+')';cx.fillRect(0,0,W,H);}
  if(st==='open'&&!ti&&G.t>1.1){cx.fillStyle='rgba(255,232,150,'+clamp((G.t-1.1)/0.55,0,1)+')';cx.fillRect(0,0,W,H);}}
 
-// ---------- the workshop: a puzzle box in real 3D (CSS), four faces, each with a mechanism ----------
-// 0 lock (7 letters), 1 screws, 2 gears, 3 spirit level. Every mechanism frees one line of the sciarada: BABA' + CIA = BABACIA.
-var KEY='BABACIA',LINES=['Il primo affoga tutte le domeniche, e nessuno lo salva.','Il secondo ascolta tutti e non risponde a nessuno.','L\'intero lo dice un uomo solo al mondo.'],NUM=['I','II','III'];
-var B=null,FC=[],S=300;
+// ---------- the workshop: a point and click room (Ale's drawing) with a puzzle box in real 3D (CSS) on the bench ----------
+// One chain. Side 1 (screws) hides a law, OGNI A VALE UNO, and four marks where the screws were. The marks are the positions of the four gears
+// of side 2, which then show 2 1 2 1. The law turns those numbers into BABA and tells the weight of the lead letters of side 3: only C, I, A balance.
+// BABA + CIA is the word of side 0.
+var KEY='BABACIA',B=null,FC=[],S=300;
 function img(n){return'<img src="img/'+n+'.webp" alt="">';}
 function el(p,c,css,h){var e=document.createElement('div');e.className=c||'';e.style.cssText=css||'';e.innerHTML=h||'';p.appendChild(e);return e;}
 function pc(v){return v*100+'%';}
 function note(t,box){$('note').innerHTML='<b class="'+(box?'p':'')+'">'+(box?'IL PACCO':'PAPY')+':</b> '+t;}
-function save(){try{localStorage.setItem('papy-pacco',JSON.stringify({d:B.done,s:B.sub,t:B.time,h:B.tips,c:G.caught}));}catch(e){}}
-function saved(){try{return JSON.parse(localStorage.getItem('papy-pacco'));}catch(e){return null;}}
-function forget(){try{localStorage.removeItem('papy-pacco');}catch(e){}}
-function toBox(old){scene='box';hold=false;B={done:old?old.d:[0,0,0,0],sub:old&&old.s||[0,0,0,0],fail:[0,0,0,0],hint:[0,0,0,0],time:old?old.t:G.time,tips:old?old.h:0,ang:0,to:0,wrap:!old,said:{},open:false,lat:null,man:false};if(old)G.caught=old.c;
- $('box').style.backgroundImage='url(img/officina.webp)';$('box').style.display='block';layout();build();
- if(B.wrap)note('Preso! In officina non scappa. Prima di tutto, via la carta: <u>strappala col dito</u>.');else note('Dove eravamo rimasti... Ah, sì. La scatola.');list();}
-function layout(){S=Math.round(Math.min(W*0.74,H*0.44));$('cube').style.setProperty('--s',S+'px');var v=$('view'),top=Math.min(H*0.735,H-184)-S*1.26;v.style.top=top+'px';v.style.setProperty('--s',S+'px');v.style.height=S*1.32+'px';}
+function save(){try{localStorage.setItem('papy-pacco2',JSON.stringify({d:B.done,s:B.sub,k:B.key,i:B.inv,f:B.flag,t:B.time,h:B.tips,c:G.caught}));}catch(e){}}
+function saved(){try{return JSON.parse(localStorage.getItem('papy-pacco2'));}catch(e){return null;}}
+function forget(){try{localStorage.removeItem('papy-pacco2');}catch(e){}}
+// key: 1 = the screws have their screwdriver, 3 = the letters are on the beam. inv: what he carries. flag: what he has done in the room
+function toBox(old){scene='box';hold=false;LK={};B={done:old?old.d:[0,0,0,0],sub:old?old.s:[0,0,0,0],key:old?old.k:[0,0,0,0],inv:old?old.i:['lenza'],flag:old?old.f:{},fail:[0,0,0,0],hint:[0,0,0,0,0],time:old?old.t:G.time,tips:old?old.h:0,ang:0,to:0,wrap:!old,said:{},open:false,lat:null,man:false,zoom:true,sel:null,px:640,pto:640,pa:'tp-1',idle:0,look:{}};if(old)G.caught=old.c;
+ $('box').style.display='block';makeRoom();build();if(old)view(false,true);else view(true,true);layout();
+ if(B.wrap)note('Preso! In officina non scappa. Prima di tutto, via la carta: <u>strappala col dito</u>.');else note('Dove eravamo rimasti... Ah, sì. La scatola.');bag();list();}
+function layout(){S=Math.round(Math.min(W*0.74,H*0.44));$('cube').style.setProperty('--s',S+'px');B.bot=Math.min(H*0.735,H-190);var v=$('view'),top=B.bot-S*1.26;v.style.top=top+'px';v.style.setProperty('--s',S+'px');v.style.height=S*1.32+'px';v.style.transformOrigin='50% '+S*1.24+'px';K=Math.max(W/1024,H/1536);B.vw=W/K;}
 function build(){var c=$('cube');c.innerHTML='';FC=[];for(var i=0;i<4;i++){var f=el(c,'fc','transform:rotateY('+i*90+'deg) translateZ('+S/2+'px)');FC.push(f);}
  B.lid=el(c,'fc','transform:rotateX(90deg) translateZ('+S/2+'px)');
- lockFace(FC[0]);for(i=1;i<4;i++)fill(i);if(B.wrap)wrapUp();turn(0,true);}
-// what a face shows: the mechanism (sub 0), the lock with counted moves behind it (sub 1), the freed line (done)
-function fill(i){var f=FC[i];f.innerHTML='';if(B.done[i]){el(f,'eng','top:12%',['','Le tessere','Gli ingranaggi','I pesi'][i]);plate(f,i-1,'left:9%;top:32%;width:82%;height:38%');}else if(B.sub[i])[0,tiles,dials,weights][i](f);else[0,screwFace,gearFace,levelFace][i](f);}
+ for(i=0;i<4;i++)fill(i);if(B.wrap)wrapUp();turn(0,true);}
+// a face: the mechanism (sub 0), the lock with counted moves behind it (sub 1), the same lock solved (done)
+function fill(i){var f=FC[i];f.innerHTML='';if(!i)lockFace(f);else if(B.sub[i]||B.done[i])[0,tiles,dials,weights][i](f,B.done[i]);else[0,screwFace,gearFace,levelFace][i](f);}
 function opened1(i,t){B.sub[i]=1;save();tone(200,0.5,'sawtooth',0.05,60);buzz(60);note(t);setTimeout(function(){if(!B)return;fill(i);list();},500);}
 function face(){return((Math.round(B.to/-90)%4)+4)%4;}
-function turn(d,now){B.to=Math.round((B.to-d*90)/90)*90;B.L=LK[face()];if(now)B.ang=B.to;else tone(180,0.12,'triangle',0.06,120);var f=face(),k=['lock','screw','gear','level'][f];
- list();$('help').className='btn';if(!B.wrap&&!B.said[k]&&!B.done[f]&&!B.sub[f]){B.said[k]=1;note([
-  'Sette lettere, e nessun indizio. Vediamo gli <u>altri lati</u>.',
-  'Quattro viti. Finalmente qualcosa di serio. Si <u>svitano girando il dito</u>.',
-  'Mancano due ingranaggi. <u>Trascinali sui perni</u>, poi gira la manovella.',
-  'Una livella. E la scatola è storta. Qui bisogna <u>inclinare il telefono</u>.'][f]);}}
-function spin(dt){B.ang+=(B.to-B.ang)*Math.min(1,dt*9);if(Math.abs(B.to-B.ang)<0.05)B.ang=B.to;if(!B.open)B.time+=dt;
- var z=level(dt),mv=Math.min(1,Math.abs(B.to-B.ang)/45);$('cube').style.transform='translateZ('+(-S/2-mv*S*0.45)+'px) rotateZ('+z+'deg) rotateX('+(-9-mv*8)+'deg) rotateY('+(B.ang+(B.drag||0))+'deg)';
- var f=face();FC.forEach(function(e,i){e.style.pointerEvents=i===f?'auto':'none';e.className='fc'+(Math.abs(B.to-B.ang)<30||i===f?'':' dim')+(i===0&&B.done[0]?' ok':'');});}
-function win(f){if(B.done[f])return;B.done[f]=1;seq([523,659,784,1046],90);buzz([30,40,30]);save();list();}
-function list(){if(!B||B.open)return;var f=face(),n=B.done[1]+B.done[2]+B.done[3],q=B.L&&B.L.f===f&&!B.done[f]&&B.sub[f]?B.L:null;
- $('list').innerHTML=q?'<button id="redo">DA CAPO</button><em>Mosse: '+q.left+'</em><br>'+q.clue:LINES.map(function(l,i){return'<div>'+NUM[i]+'. '+(B.done[i+1]?l:'<i>. . .</i>')+'</div>';}).join('');if(q)$('redo').onclick=function(){q.reset();list();};
- $('list').style.display=B.wrap?'none':'block';
- if(n===3&&!B.done[0]&&!B.said.all){B.said.all=1;setTimeout(function(){if(B&&!B.open)note('Primo, secondo, intero... ma questa la conosco! Al <u>lucchetto</u>.');},1800);}}
+function turn(d,now){B.to=Math.round((B.to-d*90)/90)*90;B.L=LK[face()];if(now)B.ang=B.to;else tone(180,0.12,'triangle',0.06,120);var f=face();list();if(!B.wrap&&B.zoom&&!now)greet(f);}
+function greet(f){var k='f'+f+B.sub[f]+B.done[f];if(B.said[k])return;B.said[k]=1;$('help').className='btn';
+ if(B.done[f])return;note(B.sub[f]?['','Una legge... di dodici lettere.','Quattro ingranaggi, tutti storti.','Una bilancia. A modo suo.'][f]:f===0?(sides()<3?'Sette lettere, bloccate da tre perni. Il gioco sta sugli <u>altri lati</u>.':'I perni sono saltati. Adesso tocca a me.'):
+  ['','Quattro viti d\'ottone. Fatte a mano, da uno bravo.','Una manovella che gira a vuoto. Mancano <u>due ingranaggi</u>.','Una livella. E la scatola è storta. Qui bisogna <u>inclinare il telefono</u>.'][f]);}
+function sides(){return B.done[1]+B.done[2]+B.done[3];}
+function spin(dt){B.ang+=(B.to-B.ang)*Math.min(1,dt*9);if(Math.abs(B.to-B.ang)<0.05)B.ang=B.to;if(!B.open)B.time+=dt;walk(dt);
+ var z=level(dt),mv=Math.min(1,Math.abs(B.to-B.ang)/45);$('cube').style.transform='translateZ('+(-S/2-mv*S*0.45)+'px) rotateZ('+z+'deg) rotateX('+(-9-mv*8)+'deg) rotateY('+(B.ang+(B.drag||0)+(B.zoom?0:-24))+'deg)';
+ var f=face();FC.forEach(function(e,i){e.style.pointerEvents=i===f&&B.zoom?'auto':'none';e.className='fc'+(Math.abs(B.to-B.ang)<30||i===f?'':' dim')+(i===0&&B.done[0]?' ok':'');});}
+function win(f){if(B.done[f])return;B.done[f]=1;seq([523,659,784,1046],90);buzz([30,40,30]);save();}
+function list(){if(!B||B.open)return;var f=face(),q=B.L&&B.L.f===f&&!B.done[f]&&B.sub[f]&&(f!==3||B.key[3])?B.L:null,i,h='PERNI ';for(i=1;i<4;i++)h+='<b class="pin'+(B.done[i]?' on':'')+'"></b>';
+ $('list').innerHTML=(q?'<button id="redo">DA CAPO</button><em>MOSSE '+q.left+'</em>':h);if(q)$('redo').onclick=function(){q.reset();list();};
+ $('list').style.display=B.wrap||!B.zoom?'none':'block';}
 // locks with counted moves, one object per face; turning the box picks the one in front
 var LK={};
 function lock(i,l){l.f=i;l.left=l.max;LK[i]=l;if(face()===i)B.L=l;return l;}
-function used(l){l.left--;tone(330,0.05,'square',0.05);buzz(10);if(l.ok()){l.dead=true;win(l.f);setTimeout(function(){if(!B)return;fill(l.f);list();note(['','La prima riga!','La seconda riga! E chi li ha tarati questi, un orologiaio?','In perfetto equilibrio. La terza riga!'][l.f]);},650);}
+function used(l){l.left--;tone(330,0.05,'square',0.05);buzz(10);if(l.ok()){l.dead=true;win(l.f);setTimeout(function(){if(!B)return;fill(l.f);fill(0);list();
+  note(['','Ogni A vale uno. Bella legge. E a che <u>serve</u>?','Si sono fermati da soli. E hanno tirato fuori dei <u>numeri</u>.','In perfetto equilibrio. Tre lettere, un peso giusto.'][l.f]);if(sides()===3)setTimeout(function(){if(B&&!B.open)note('CLAC. Senti? Il <u>lucchetto</u> si muove.');},2600);},650);}
  else if(l.left<=0){l.dead=true;B.fail[l.f]++;setTimeout(function(){if(!B)return;tone(80,0.45,'sawtooth',0.08,45);buzz([80,40,80]);$('cube').className='no';setTimeout(function(){$('cube').className='';},450);l.dead=false;l.reset();list();
-  var c=B.fail[l.f];note(c<3?pick(['Mosse finite. Ricomincia, se hai coraggio.','CLACK. Da capo.','Mi sono richiuso. Con calma, eh.']):'Se ti serve, l\'<u>aiutino</u> è lì sotto. Non lo dico a nessuno.',true);if(c>=3)$('help').className='btn now';},500);}
+  note(pick(['Mosse finite. Ricomincia, se hai coraggio.','CLACK. Da capo.','Mi sono richiuso. Con calma, eh.','Ci sei quasi. No, scherzo.']),true);if(B.fail[l.f]===3)$('help').className='btn now';},500);}
  list();}
 
-function plate(p,i,css){return el(p,'pl pop',css,img('plate')+'<span><small>'+NUM[i]+'</small>'+LINES[i]+'</span>');}
+// ---------- the room: tap to walk, look, take; tap something in the bag and then the place to use it ----------
+var ITEM={lenza:['it-lenza','La mia lenza, con l\'amo ancora attaccato. Oggi ha già lavorato.'],driver:['it-driver','Il cacciavite di mio nonno. Ha svitato mezza Sardegna.'],oliva:['it-oliva','Un\'oliva di casa. Piena di buone intenzioni.'],olio:['it-olio','Olio nuovo. Spremuto adesso, da un falegname.'],
+ g24:['gear-m','Un ingranaggio d\'acciaio. Ventiquattro denti, li ho contati.','24'],g18:['gear-m','Diciotto denti. Bello, ma bello non basta.','18'],g12:['gear-s','Piccolino, di rame. Dodici denti.','12'],lettere:['it-lettere','Caratteri da stampa, di piombo. Pesano <u>ognuno in modo diverso</u>.']};
+// name: x, y, w, h in px of the drawing, then what he says, in turn
+var SPOT={
+ finestra:[30,325,220,360,['La torre, il mare, l\'ultima luce. Quarant\'anni che la guardo e non si è ancora stancata lei.','Fuori non c\'è nessuno. Il postino, a quest\'ora, nega tutto.']],
+ gerani:[0,515,160,190,['I miei gerani. Però la terra è <u>smossa</u>, e io non ho smosso niente.','Con le dita no: poi il telefono lo tieni tu.']],
+ ulivo:[0,0,185,235,[]],
+ seghe:[312,275,135,280,['La sega grande è per i lavori grandi. La piccola è per quando ho sbagliato con la grande.','Segare la scatola? L\'ha fatta qualcuno con le mani. Un po\' di rispetto.']],
+ chiavi:[458,285,92,160,['La 10, la 13 e la 17. Con queste tre ho aggiustato tutto, tranne la politica.','Qui non c\'è un bullone nemmeno a pagarlo.']],
+ strettoio:[368,476,90,160,['Uno strettoio. Stringe qualsiasi cosa, <u>senza discutere</u>.','Non ho niente da schiacciare. Per ora.']],
+ morsetto:[466,468,56,95,['Un morsetto a C. L\'unico, qui dentro, che sa l\'alfabeto fino alla C.']],
+ lampada:[562,150,162,178,['L\'ho aggiustata tre volte. La quarta si è aggiustata da sola, per paura.','Se la spengo, il pacco scappa. Lo so io.']],
+ corda:[708,270,122,265,['Corda da barca. Per legare il pacco, se fa ancora lo spiritoso.','Troppo grossa. È una corda, non un filo di speranza.']],
+ cacciavite:[845,246,55,140,[]],
+ morse:[912,285,95,195,['Morse rosse. Le presto solo a chi le riporta. Quindi a nessuno.']],
+ pialle:[758,425,245,262,['Due pialle. Una per il legno e una per i discorsi lunghi.','Di piallare non se ne parla: la scatola è già perfetta.']],
+ assi:[905,690,115,360,['Castagno, pino e "questo prima o poi mi serve".','Prima o poi. Non oggi.']],
+ damigiana:[735,862,168,190,['Cannonau. Questo sì che è un enigma: come fa a finire sempre.','Prima la scatola, poi il bicchiere. Nell\'ordine sbagliato l\'ho già provato.','No. ...No. Va bene, dopo.']],
+ vaso:[8,765,118,150,[]],
+ rosmarino:[130,790,122,122,['Rosmarino. Sta bene su tutto, tranne che negli ingranaggi.']],
+ cassetti:[0,912,282,140,[]],
+ soffitto:[190,0,834,190,['Travi del \'52. Reggono la casa, il tetto e le mie opinioni.']]};
+var WRONG_USE=['Potrei. Ma poi dovrei spiegarlo a qualcuno.','No. E dire che ne ho aggiustate, di cose, in modi strani.','Questa idea la lasciamo qui, sul banco.','Non combacia. Né in teoria né in pratica.'],BOXTALK=['Ti vedo che ci pensi.','Freddo, freddo... congelato.','Una volta un tale ci ha messo tre Natali.','Io da qui non mi muovo. Stavolta.','Se mi agiti, faccio tin tin. Ma non vuol dire niente.'];
+function makeRoom(){var r=$('room');r.innerHTML='';r.style.backgroundImage='url(img/officina.webp)';B.nod=el(r,'','position:absolute;left:'+pc(860/1024)+';top:'+pc(250/1536)+';width:'+pc(28/1024)+';height:'+pc(134/1536),img('nodriver'));B.papy=el(el(r,'behind'),'','','<div>'+[1,2,3,4].map(function(i){return img('tp-'+i);}).join('')+'</div>');B.papy.id='papy';
+ B.dots=[];Object.keys(SPOT).forEach(function(k){var s=SPOT[k];if(k==='soffitto')return;el(r,'spot','left:'+pc((s[0]+s[2]/2)/1024)+';top:'+pc((s[1]+s[3]/2)/1536));});paintRoom();}
+function paintRoom(){B.nod.style.display=B.flag.driver?'block':'none';}
+function view(z,now){B.zoom=z;B.sel=null;B.idle=0;$('box').className='sheet '+(z?'near':'far')+(now?' now':'');$('swap').innerHTML=z?'OFFICINA':'ALLA SCATOLA';$('swap').style.display=B.wrap?'none':'';if(!z){B.pto=B.px;sparkle();}bag();list();if(!now)tone(z?330:220,0.12,'triangle',0.06,z?440:165);if(z&&!B.wrap&&!now)greet(face());}
+function sparkle(){var r=$('room');r.className='';void r.offsetWidth;r.className='hint';}
+function bag(){var h='';for(var i=0;i<Math.max(7,B.inv.length);i++){var k=B.inv[i];h+='<div class="slot'+(k&&B.sel===k?' on':'')+'" data-k="'+(k||'')+'">'+(k?img(ITEM[k][0])+(ITEM[k][2]?'<span>'+ITEM[k][2]+'</span>':''):'')+'</div>';}$('bag').innerHTML=h;$('bag').style.display=B.wrap||B.open?'none':'flex';}
+function take(k,t){if(B.inv.indexOf(k)<0)B.inv.push(k);bag();save();seq([523,784,1046],70);buzz(20);if(t)note(t);}
+function drop(k){B.inv=B.inv.filter(function(x){return x!==k;});if(B.sel===k)B.sel=null;bag();save();}
+$('bag').addEventListener('pointerdown',function(e){e.stopPropagation();e.preventDefault();audio();if(!B||B.open)return;var s=e.target.closest('.slot'),k=s&&s.getAttribute('data-k');if(!k)return;tone(500,0.04,'square',0.04);
+ if(B.sel&&B.sel!==k){var a=[B.sel,k].sort().join('+');note({'driver+oliva':'Un\'oliva su un cacciavite. Per l\'aperitivo è presto.','lenza+oliva':'Con l\'oliva come esca? Al massimo prendo un aperitivo.','g12+g18':'Insieme fanno trenta. E allora?','g12+g24':'Uno il doppio dell\'altro. Interessante.'}[a]||pick(WRONG_USE));B.sel=null;}
+ else if(B.sel===k)B.sel=null;else{B.sel=k;note(ITEM[k][1]);}bag();});
+// where he is going, and what happens when he gets there
+function walk(dt){var d=B.pto-B.px,go=Math.abs(d)>6;if(go){B.px+=clamp(d,-820*dt,820*dt);B.dir=d<0?-1:1;B.st=(B.st||0)+dt;}else if(B.then){var t=B.then;B.then=null;t();B.pose=NOW+1.4;}
+ var p=go?2:NOW<(B.pose||0)?B.pk||1:1,h=go?Math.abs(Math.sin(B.st*13))*12:0;B.papy.style.left=pc(B.px/1024);B.papy.firstChild.style.transform='translateY('+-h+'px) scaleX('+(B.dir||1)+')';if(B.pp!==p){B.pp=p;[].forEach.call(B.papy.firstChild.children,function(c,i){c.style.display=i+1===p?'block':'none';});}[].forEach.call(B.papy.firstChild.children,function(c){c.style.width=c.naturalWidth*0.9*K+'px';c.style.bottom=-265*K+'px';});
+ var want=B.zoom?512:B.pan!=null?B.pan:B.px;want=clamp(want-B.vw/2,0,1024-B.vw);if(B.cx==null)B.cx=want;B.cx+=(want-B.cx)*Math.min(1,dt*(B.drg?30:6));
+ $('room').style.transform='translateX('+-B.cx*K+'px)';$('room').style.width=1024*K+'px';$('room').style.height=1536*K+'px';
+ var rb=H-(1536-1210)*K;$('view').style.transform=B.zoom?'none':'translate('+((512-B.cx)*K-W/2)+'px,'+(rb-B.bot)+'px) scale(.5)';
+ if(!B.zoom&&!B.open){B.idle+=dt;if(B.idle>22){B.idle=0;note(pick(BOXTALK),true);sparkle();$('cube').className='no';setTimeout(function(){$('cube').className='';},400);}}}
+function goTo(x,then,pose){B.pto=clamp(x,130,900);B.pan=null;B.pk=pose||1;B.then=then;B.idle=0;}
+function tapRoom(cx,cy){var x=cx/K+B.cx,y=1536-(H-cy)/K,it=B.sel,r=S*0.5*0.62/K,k,best=null,ba=1e9;
+ if(Math.abs(x-512)<r+14&&y>1210-r*2.1&&y<1235){if(it){useBox(it);}else view(true);return;}
+ for(k in SPOT){var s=SPOT[k],pad=10;if(x>s[0]-pad&&x<s[0]+s[2]+pad&&y>s[1]-pad&&y<s[1]+s[3]+pad&&s[2]*s[3]<ba){ba=s[2]*s[3];best=k;}}
+ if(!best){if(y<1050){goTo(x,null);sparkle();}else note(pick(['Il mio banco. Ogni graffio è un lavoro finito.','Il banco è pulito. Guardatelo bene, non succederà più.']));return;}
+ var q=SPOT[best];B.sel=null;bag();goTo(q[0]+q[2]/2,function(){if(it)useOn(it,best);else act(best);},best==='gerani'||best==='vaso'||best==='cassetti'||best==='damigiana'?3:1);}
+function act(k){var f=B.flag,s=SPOT[k];
+ if(k==='cacciavite'){if(f.driver)note('Qui c\'era il cacciavite di mio nonno. Ora è in tasca, al sicuro.');else{f.driver=1;paintRoom();take('driver','Il <u>cacciavite di mio nonno</u>. Ha svitato mezza Sardegna.');}}
+ else if(k==='ulivo'){if(f.olio)note('Basta olive. Ho già dato.');else if(B.inv.indexOf('oliva')>=0)note('Una mi basta. Non devo fare un\'insalata.');else take('oliva','L\'ulivo entra dal tetto. Io dico che è arredamento. Una <u>oliva</u> la prendo.');}
+ else if(k==='vaso'){if(f.g12)note('Vuoto. Finalmente anche lui può dormire.');else note(B.look.vaso?'La mano non ci passa. E il vaso è di mia madre: <u>non si rompe</u> e non si capovolge.':'Il vaso di mia madre. Dentro qualcosa fa <u>tin tin</u>.');B.look.vaso=1;}
+ else if(k==='cassetti'){if(!f.g18){f.g18=1;take('g18','Primo cassetto: una Settimana Enigmistica finita, a penna, e un <u>ingranaggio</u>. Il secondo è incastrato.');}else if(!f.let)note(B.look.cas?'Il cassetto di sotto è gonfio. Il legno, con l\'umido, si offende.':'Il secondo cassetto non scorre. Tirare forte? No: poi mi resta in mano il pomello.');else note('Vuoti tutti e due. Miracolo di Natale.');if(f.g18)B.look.cas=1;}
+ else if(k==='gerani'&&f.g24)note('Scusate il disturbo, ragazzi.');
+ else{var n=B.look[k]||0;B.look[k]=n+1;note(s[4][n%s[4].length]);}}
+function useOn(it,k){var f=B.flag;
+ if(k==='vaso'&&it==='lenza'){if(f.g12)note('Ho già pescato abbastanza, per oggi.');else{f.g12=1;take('g12','Piano... piano... preso! Un <u>ingranaggio di rame</u>. Oggi non faccio altro che pescare.');}}
+ else if(k==='gerani'&&it==='driver'){if(f.g24)note('Lì sotto adesso ci sono solo radici.');else{f.g24=1;take('g24','Permesso... C\'è del metallo. Un <u>ingranaggio</u>, piantato come un bulbo!');}}
+ else if(k==='strettoio'&&it==='oliva'){f.olio=1;drop('oliva');take('olio','Stringo... stringo... <u>Olio</u>! Prima spremitura, unica bottiglia.');}
+ else if((k==='morsetto'||k==='morse')&&it==='oliva')note('Con questo la buco e basta. Mi serve qualcosa che stringa tutto <u>in piano</u>.');
+ else if(k==='cassetti'&&it==='olio'){if(!f.g18){f.g18=1;take('g18');}f.let=1;drop('olio');take('lettere','Scorre che è un piacere. Dentro: <u>caratteri da stampa</u>, di piombo. Chi li ha messi qui?');}
+ else if(k==='cassetti'&&it==='driver')note('Fare leva? È un cacciavite, non un piede di porco. Il legno vuole le buone maniere.');
+ else if(k==='damigiana')note(it==='olio'?'Olio nel vino. Neanche al mio peggior nemico.':'La damigiana non si tocca. È una zona protetta.');
+ else if(k==='finestra'&&it==='lenza')note('Da qui al mare sono duecento metri. Ho un buon polso, non un miracolo.');
+ else if(k==='lampada')note('Alla lampada non si fanno scherzi. È sensibile.');
+ else note(pick(WRONG_USE));}
+function useBox(it){view(true);note(it==='driver'||it[0]==='g'||it==='lettere'?'Vediamo su quale lato. <u>Gira la scatola</u>.':pick(WRONG_USE));B.sel=it;bag();}
+// something from the bag on the side of the box in front
+function useFace(it){var f=face();
+ if(f===1&&!B.sub[1]&&it==='driver'){B.key[1]=1;B.sel=null;bag();save();note('Entra preciso. Adesso le viti si <u>svitano girando il dito</u>.');tone(700,0.1,'square',0.05,900);return;}
+ if(f===2&&!B.sub[2]&&it[0]==='g'){drop(it);B.key[2]=(B.key[2]||0)|{g18:1,g12:2,g24:4}[it];save();B.showG();note('Eccolo sul lato. Ora <u>trascinalo su un perno</u>.');tone(500,0.08,'square',0.06,250);return;}
+ if(f===3&&B.sub[3]&&!B.key[3]&&it==='lettere'){B.key[3]=1;drop('lettere');fill(3);list();note('Sei lettere, tre ganci. <u>Tocca una lettera, poi un gancio</u>.');seq([392,523],80);return;}
+ B.sel=null;bag();note(it==='olio'?'Ungere la scatola? Già scivola abbastanza da sola.':it==='lenza'?'L\'ho già pescato una volta. Basta così.':it==='oliva'?'Non ha fame. È un pacco.':pick(WRONG_USE),Math.random()<0.01);}
+
 // a drag that works on one element until the finger is lifted
 function grab(e,down,move,up){e.style.touchAction='none';e.addEventListener('pointerdown',function(ev){if(ev.button)return;ev.stopPropagation();ev.preventDefault();audio();if(down&&down(ev)===false)return;var id=ev.pointerId;
  function mv(x){if(x.pointerId===id)move(x);}function off(x){if(x.pointerId!==id)return;window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',off);window.removeEventListener('pointercancel',off);if(up)up(x);}
@@ -333,25 +422,24 @@ function wrapUp(){B.papers=FC.concat([B.lid]).map(function(f,i){if(i)return el(f
     for(var gx=-1;gx<2;gx++)for(var gy=-1;gy<2;gy++){var cxx=Math.floor(qx/40)+gx,cyy=Math.floor(qy/40)+gy,key=cxx+','+cyy;if(cxx>=0&&cyy>=0&&cxx<12&&cyy<12&&!got[key]){got[key]=1;n++;if(n%5===0){tone(rnd(900,2400),0.05,'sawtooth',0.025,300);buzz(8);}}}}
    if(n>86&&B.wrap)bare();}
   grab(c,function(e){last=null;tear(e);},tear);return c;});}
-function bare(){B.wrap=false;tone(700,0.5,'sawtooth',0.05,90);B.papers.forEach(function(p){p.style.pointerEvents='none';p.className='fall';});setTimeout(function(){B.papers.forEach(function(p){p.remove();});},950);save();list();
- note('Una scatola a segreti! Questa l\'ha fatta uno bravo. <u>Girala col dito</u>.');B.said.lock=1;}
+function bare(){B.wrap=false;tone(700,0.5,'sawtooth',0.05,90);B.papers.forEach(function(p){p.style.pointerEvents='none';p.className='fall';});setTimeout(function(){B.papers.forEach(function(p){p.remove();});},950);save();list();bag();$('swap').style.display='';
+ note('Una scatola a segreti! Questa l\'ha fatta uno bravo. <u>Girala col dito</u>. E se mi serve qualcosa, sono nella mia <u>officina</u>.');B.said.f000=B.said.f00=1;}
 
 // ----- 0: the lock
-function lockFace(f){el(f,'eng','top:13%','Sette lettere,<br>un solo uomo');B.w=[];
+function lockFace(f){var free=sides()===3;el(f,'eng','top:11%',free?'Lo dice<br>un uomo solo al mondo':'');for(var k=1;k<4;k++)el(f,'pin'+(B.done[k]?' on':''),'left:'+pc(0.5+(k-2)*0.13-0.035)+';top:'+(free?78:15)+'%;width:7%;height:7%');B.w=[];
  KEY.split('').forEach(function(k,i){var x=0.095+i*0.109+(i>3?0.047:0),v=B.done[0]?k.charCodeAt(0)-65:(k.charCodeAt(0)-65+5+Math.floor(Math.random()*16))%26,e=el(f,'wl','left:'+pc(x)+';top:38%;width:10%;height:27%',img('wheel')+'<span class="o" style="top:9%"></span><span style="top:36%"></span><span class="o" style="top:72%"></span>'),w={v:v,e:e};B.w.push(w);
   var y0,v0,mvd;function show(){var q=e.querySelectorAll('span');[25,0,1].forEach(function(d,j){q[j].textContent=String.fromCharCode(65+(w.v+d)%26);});}w.show=show;show();
   function set(n){n=((n%26)+26)%26;if(n===w.v)return;w.v=n;show();tone(1100,0.02,'square',0.03);buzz(5);}
-  grab(e,function(x){if(B.done[0])return false;y0=x.clientY;v0=w.v;mvd=false;},function(x){var d=x.clientY-y0;if(Math.abs(d)>7)mvd=true;if(mvd)set(v0-Math.round(d/17));},function(x){if(!mvd){var r=e.getBoundingClientRect();set(w.v+(x.clientY>r.top+r.height/2?1:-1));}tryKey();});});
- el(f,'eng','top:73%','I tre lati dicono<br>chi mi apre');}
-function tryKey(){if(B.done[0]||B.open)return;if(B.w.map(function(w){return String.fromCharCode(65+w.v);}).join('')!==KEY)return;win(0);finaleBox();}
+  grab(e,function(x){if(B.done[0])return false;if(sides()<3){note('Non gira. Tre <u>perni</u> tengono ferme le rotelle.');tone(120,0.08,'square',0.06);return false;}y0=x.clientY;v0=w.v;mvd=false;},function(x){var d=x.clientY-y0;if(Math.abs(d)>7)mvd=true;if(mvd)set(v0-Math.round(d/17));},function(x){if(!mvd){var r=e.getBoundingClientRect();set(w.v+(x.clientY>r.top+r.height/2?1:-1));}tryKey();});});
+ }
+function tryKey(){if(sides()<3||B.done[0]||B.open)return;if(B.w.map(function(w){return String.fromCharCode(65+w.v);}).join('')!==KEY)return;win(0);finaleBox();}
 
 // ----- 1: four screws, one of them left-handed
 function screwFace(f){ var cover=el(f,'','left:11%;top:22%;width:78%;height:56%',img('plate')),left4=4;
  [[0.20,0.31],[0.80,0.31],[0.20,0.69],[0.80,0.69]].forEach(function(p,i){var rev=i===2,e=el(f,'scr','left:'+pc(p[0])+';top:'+pc(p[1]),img('screw')),im=e.firstChild,ctr=e,a=rnd(0,180),got=0,bad=0,tick=0,out=false;im.style.transform='rotate('+a+'deg)';
-  crank(e,ctr,function(d){if(out)return;var u=rev?d:-d;if(u<0){bad-=u;if(got<=0){a+=d*0.12;im.style.transform='rotate('+a+'deg)';if(bad>200){bad=-500;tone(90,0.2,'sawtooth',0.06);buzz(60);note(rev?'Questa non molla. Un <u>filetto sinistro</u>? Che carogna!':'Così la stringi, Papy! Antiorario.',!rev);}return;}}
+  crank(e,ctr,function(d){if(out)return;if(!B.key[1]){bad+=Math.abs(d);if(bad>60){bad=-400;note('A mani nude no. Mi serve un <u>cacciavite</u>.');tone(120,0.08,'square',0.05);}return;}var u=rev?d:-d;if(u<0){bad-=u;if(got<=0){a+=d*0.12;im.style.transform='rotate('+a+'deg)';if(bad>200){bad=-500;tone(90,0.2,'sawtooth',0.06);buzz(60);note(rev?'Questa non molla. Un <u>filetto sinistro</u>? Che carogna!':'Così la stringi, Papy! Antiorario.',!rev);}return;}}
    got=Math.max(0,got+u);a+=d;tick+=Math.abs(d);if(tick>40){tick=0;tone(320+got*0.35,0.03,'square',0.035);buzz(7);}im.style.transform='rotate('+a+'deg) scale('+(1+got/2400)+')';
-   if(got>760){out=true;e.className='scr fall';tone(1500,0.25,'triangle',0.08,700);buzz(30);left4--;if(!left4){setTimeout(function(){cover.className='fall';opened1(1,'Sotto la piastra c\'è una serratura a tessere. Lettere mischiate, <u>mosse contate</u>.');},350);}}});
-  B['s'+i]=function(){if(out)return false;got=761;out=true;e.className='scr fall';left4--;if(!left4)setTimeout(function(){cover.className='fall';opened1(1,'Eh, l\'ultima era dura. Sotto c\'è una serratura a tessere.');},350);return true;};});}
+   if(got>760){out=true;e.className='scr fall';tone(1500,0.25,'triangle',0.08,700);buzz(30);left4--;if(!left4){setTimeout(function(){cover.className='fall';opened1(1,'Dodici tessere, sotto la piastra. Scorrono, ma le <u>mosse sono contate</u>.');},350);}}});});}
 
 // ----- 2: gears. The crank wheel has 36 teeth; one turn must give three on the last shaft, so 24 (just to reach it) and 12
 function gearFace(f){var U=0.0058,P=[[0.25,0.40],[0.598,0.40],[0.8068,0.40]],T={36:'gear-l',24:'gear-m',18:'gear-m',12:'gear-s'},on=[null,null],turns=0,rot=0,G2=[];
@@ -360,22 +448,22 @@ function gearFace(f){var U=0.0058,P=[[0.25,0.40],[0.598,0.40],[0.8068,0.40]],T={
  function at(g,x,y){var r=g.t*U*1.07;g.e.style.left=pc(x-r);g.e.style.top=pc(y-r);}
  P.slice(1).forEach(function(p){el(f,'peg','left:'+pc(p[0])+';top:'+pc(p[1]));});
  var A=gear(36,P[0][0],P[0][1]);
- [[18,0.24],[12,0.46],[24,0.70]].forEach(function(q){var g={t:q[0],h:[q[1],0.78],e:gear(q[0],q[1],0.78),p:-1};G2.push(g);
+ [[18,0.24],[12,0.46],[24,0.70]].forEach(function(q){var g={t:q[0],h:[q[1],0.78],e:gear(q[0],q[1],0.78),p:-1};G2.push(g);g.e.style.display='none';
   grab(g.e,function(){if(B.sub[2])return false;if(g.p>=0){on[g.p]=null;g.p=-1;}g.e.style.zIndex=5;},function(x){var r=f.getBoundingClientRect();g.x=(x.clientX-r.left)/r.width;g.y=(x.clientY-r.top)/r.height-0.03;at(g,g.x,g.y);},function(){g.e.style.zIndex=1;
    for(var i=0;i<2;i++)if(!on[i]&&g.x!=null&&Math.hypot(g.x-P[i+1][0],g.y-P[i+1][1])<0.12){on[i]=g;g.p=i;at(g,P[i+1][0],P[i+1][1]);tone(500,0.08,'square',0.06,250);buzz(20);if(on[0]&&on[1])note(fits()?'Combaciano. Ora la <u>manovella</u>, in tondo.':'C\'è posto, ma i denti <u>non si toccano</u>.');return;}
    at(g,g.h[0],g.h[1]);});});
+ B.showG=function(){G2.forEach(function(g){g.e.style.display=(B.key[2]||0)&{18:1,12:2,24:4}[g.t]?'block':'none';});};B.showG();
  function fits(){return on[0]&&on[1]&&on[0].t===24&&on[1].t===12;}
  var h=el(f,'','left:'+pc(P[0][0]-0.05)+';top:'+pc(P[0][1]-0.27)+';width:10%;height:30%;transform-origin:50% 90%',img('crank')),tk=0,hub=el(f,'','left:'+pc(P[0][0])+';top:'+pc(P[0][1])+';width:1px;height:1px'),pad=el(f,'','left:'+pc(P[0][0]-0.24)+';top:'+pc(P[0][1]-0.29)+';width:46%;height:56%;border-radius:50%');
  f.insertBefore(pad,G2[0].e);
  function draw(){h.style.transform='rotate('+rot+'deg)';A.firstChild.style.transform='rotate('+rot+'deg)';if(on[0]&&on[0].t===24)on[0].e.firstChild.style.transform='rotate('+(-rot*1.5+7.5)+'deg)';if(fits())on[1].e.firstChild.style.transform='rotate('+rot*3+'deg)';}
  crank(pad,hub,function(d){rot+=d;tk+=Math.abs(d);draw();if(tk>30){tk=0;tone(fits()?260+turns*0.25:140,0.03,'square',0.035);buzz(6);}
-  if(B.sub[2])return;if(fits()){turns+=Math.abs(d);if(turns>1080)finish();}else{turns+=Math.abs(d);if(turns>540){turns=0;note('Gira a vuoto. L\'ultimo perno deve fare <u>tre giri</u> per ogni giro della manovella.');}}});
- function finish(){opened1(2,'Trentasei diviso dodici, tre. E dietro... <u>altri ingranaggi</u>. Collegati tra loro.');}
- B.gears=function(){for(var i=0;i<2;i++){var t=i?12:24;if(!on[i]||on[i].t!==t){var g=G2.filter(function(q){return q.t===t;})[0];if(g.p>=0)on[g.p]=null;if(on[i]){at(on[i],on[i].h[0],on[i].h[1]);on[i].p=-1;}on[i]=g;g.p=i;at(g,P[i+1][0],P[i+1][1]);turns=0;return;}}};}
+  if(B.sub[2])return;if(fits()){turns+=Math.abs(d);if(turns>1080)finish();}else{turns+=Math.abs(d);if(turns>540){turns=0;note(on[0]&&on[1]?'Gira, ma non come vuole lei.':'Gira a vuoto.');}}});
+ function finish(){opened1(2,'Tre giri giusti! E dietro... <u>altri quattro ingranaggi</u>. Ne tocchi uno e si muovono i vicini.');}}
 
 // ----- 3: the level. The box is drawn crooked: it is level when the real phone is tilted by the same angle
 var SKEW=17,held=0,lat=0;
-function levelFace(f){el(f,'eng','top:12%','Raddrizzami<br>e te lo dico');
+function levelFace(f){el(f,'eng','top:12%','Il mare non pende mai');
  var e=el(f,'','left:7%;top:38%;width:86%;height:20.2%',img('level'));B.bub=el(e,'','width:11%;height:36%;top:32%;left:44.5%');B.bub.id='bub';el(e,'mk','left:41%;top:27%;height:46%');el(e,'mk','left:58.5%;top:27%;height:46%');
  B.bar=el(f,'','left:19%;top:61%;height:2.4%;width:0;background:#7cf27c');B.sb=el(f,'sb','top:68%','ATTIVA LA LIVELLA');B.sf=el(f,'sb','top:82%;background:#fff','FACCIO COL DITO');
  B.sb.onclick=sensor;B.sf.onclick=finger;['pointerdown'].forEach(function(n){B.sb.addEventListener(n,function(x){x.stopPropagation();});B.sf.addEventListener(n,function(x){x.stopPropagation();});});
@@ -390,72 +478,94 @@ function finger(){if(B.sub[3])return;B.man=true;B.skew=SKEW;B.sb.style.display=B
 function level(dt){if(!B.bub)return 0;if(B.sub[3])return 0;var here=face()===3&&!B.wrap,t=(B.man||!B.sens||!B.lat)?-B.skew:lat-B.skew,z=here?B.skew*(1-Math.min(1,Math.abs(B.to-B.ang)/60)):0;
  B.bx=(B.bx||0)+(clamp(t/22,-1,1)-(B.bx||0))*Math.min(1,dt*7);B.bub.style.left=44.5+B.bx*21+'%';
  if(here&&(B.man||B.lat)){if(Math.abs(t)<2.6){held+=dt;if(Math.floor(held*4)!==Math.floor((held-dt)*4))tone(500+held*160,0.05,'triangle',0.07);}else held=Math.max(0,held-dt*1.5);B.bar.style.width=Math.min(1,held/2.2)*62+'%';
-  if(held>=2.2){window.removeEventListener('devicemotion',motion);opened1(3,'In bolla, precisione da geometra. Ma adesso vuole anche i <u>pesi</u>.');}}
+  if(held>=2.2){window.removeEventListener('devicemotion',motion);opened1(3,'In bolla, precisione da geometra. E adesso è una <u>bilancia</u>, con tre ganci vuoti.');}}
  return z;}
 
-// ===== the three locks. Checked by brute force: tiles, exactly one solution in 5 moves; gears, one in 9; weights, one with the 5 nailed down =====
-// ----- 1: tiles. A swipe shifts a whole row or column by one, round and round
-function tiles(f){var GOAL='MOLOVITELIMA',START='LMEOOTAMIILV',SOLVE=[['c',2,1],['r',1,1],['c',1,-1],['r',2,1],['c',0,-1]],st,e=[],l;
- el(f,'eng','top:9%','Tre parole, una per riga');
+// ===== the three locks, checked by brute force: tiles, one solution in 5 moves (8 allowed); gears, one in 9 (13 allowed); weights, C I A is the only trio that balances =====
+var MARK=[3,6,4,1];                                                              // eighths of a turn: top left, top right, bottom right, bottom left
+// ----- 1: tiles. A swipe shifts a whole row or column by one, round and round. In the corners, the holes of the screws and their marks
+function tiles(f,done){var GOAL='OGNIAVALEUNO',START='IOONVNLAUAGE',st,e=[],l;
+ el(f,'eng','top:8%','Una legge<br>(4, 1, 4, 3)');
+ [[0.135,0.25],[0.865,0.25],[0.865,0.78],[0.135,0.78]].forEach(function(p,i){el(f,'hole','left:'+pc(p[0])+';top:'+pc(p[1])+';transform:rotate('+MARK[i]*45+'deg)','<i class="hand"></i>');});
  function paint(){e.forEach(function(t,i){t.lastChild.textContent=st[i];});}
  function move(k,i,d){var id=k==='r'?[0,1,2,3].map(function(c){return i*4+c;}):[0,1,2].map(function(r){return r*4+i;}),v=id.map(function(q){return st[q];});if(d>0)v.unshift(v.pop());else v.push(v.shift());id.forEach(function(q,n){st[q]=v[n];e[q].animate([{transform:k==='r'?'translateX('+-d*100+'%)':'translateY('+-d*100+'%)'},{transform:'none'}],{duration:170});});paint();}
- START.split('').forEach(function(c,i){var t=el(f,'tl','left:'+pc(0.135+(i%4)*0.186)+';top:'+pc(0.24+Math.floor(i/4)*0.195)+';width:17.2%;height:18%',img('plate')+'<span></span>'),x,y,ok;e.push(t);
-  grab(t,function(v){if(l.dead)return false;x=v.clientX;y=v.clientY;ok=true;},function(v){var a=v.clientX-x,b=v.clientY-y;if(!ok||Math.max(Math.abs(a),Math.abs(b))<S*0.07)return;ok=false;if(Math.abs(a)>Math.abs(b))move('r',Math.floor(i/4),a>0?1:-1);else move('c',i%4,b>0?1:-1);used(l);});});
- el(f,'eng','top:85%;font-size:calc(var(--s)*.042)','Scorri righe e colonne');
- l=lock(1,{max:5,clue:'1. Va verso il largo e non ci arriva mai.<br>2. In vigna sale, nel legno scende.<br>3. Capitale che consuma.',ok:function(){return st.join('')===GOAL;},reset:function(){st=START.split('');l.left=5;paint();},
-  hint:function(n){if(n===1)return'Sulla prima riga ci cammini: MOLO.';if(n===2)return'Seconda riga VITE, terza LIMA.';n=Math.min(n-2,4);l.reset();SOLVE.slice(0,n).forEach(function(m){move(m[0],m[1],m[2]);});l.left=5-n;return(n===1?'La prima mossa la faccio':'Le prime '+n+' mosse le faccio')+' io. Ne restano '+l.left+'.';}});l.reset();}
+ START.split('').forEach(function(c,i){var t=el(f,'tl'+(done?' gold':''),'left:'+pc(0.225+(i%4)*0.139)+';top:'+pc(0.285+Math.floor(i/4)*0.155)+';width:13.3%;height:14.7%',img('plate')+'<span></span>'),x,y,ok;e.push(t);
+  if(!done)grab(t,function(v){if(l.dead)return false;x=v.clientX;y=v.clientY;ok=true;},function(v){var a=v.clientX-x,b=v.clientY-y;if(!ok||Math.max(Math.abs(a),Math.abs(b))<S*0.06)return;ok=false;if(Math.abs(a)>Math.abs(b))move('r',Math.floor(i/4),a>0?1:-1);else move('c',i%4,b>0?1:-1);used(l);});});
+ if(done){st=GOAL.split('');paint();return;}
+ el(f,'eng','top:86%;font-size:calc(var(--s)*.042)','righe e colonne scorrono');
+ l=lock(1,{max:8,ok:function(){return st.join('')===GOAL;},reset:function(){st=START.split('');l.left=8;paint();},
+  open:function(){st=GOAL.split('');paint();l.left=2;},
+  hints:['Quattro, uno, quattro, tre. Numeri <u>tra parentesi</u>: tu, la domenica, li leggi prima del caffè.','Non sono quattro cose. È <u>una frase sola</u>, e quando la riga finisce lei continua sotto.','La legge non parla di mare né di legno. Parla dell\'<u>alfabeto</u>.']});l.reset();}
 
-// ----- 2: four meshed gears with 8 notches. Turning one turns its neighbours the other way
-function dials(f){var START=[5,2,7,4],SOLVE=[-2,3,-1,3],NAME=['Il primo','Il secondo','Il terzo','Il quarto'],P=[[0.21,0.37],[0.41,0.60],[0.60,0.37],[0.80,0.60]],R=0.148,pos,deg,e=[],l;
- el(f,'eng','top:8.5%','Tutti a mezzogiorno');
+// ----- 2: four gears in a ring, 8 notches each. Turning one turns its two neighbours the other way
+function dials(f,done){var START=[1,5,0,3],P=[[0.305,0.35],[0.695,0.35],[0.695,0.735],[0.305,0.735]],R=0.187,pos,deg,e=[],l;
+ el(f,'eng','top:8%','Le viti lo sapevano già');
  function paint(){e.forEach(function(g,i){g.style.transform='rotate('+deg[i]+'deg)';});}
  function one(i,d){pos[i]=(pos[i]+d+8)%8;deg[i]+=d*45;}
- function move(i,d){one(i,d);if(i>0)one(i-1,-d);if(i<3)one(i+1,-d);paint();}
- P.forEach(function(p,i){var g=el(f,'gr','left:'+pc(p[0]-R)+';top:'+pc(p[1]-R)+';width:'+pc(2*R)+';height:'+pc(2*R)+';transition:transform .22s;filter:none',img(i%2?'gear-m':'gear-l'));el(g,'dot','left:50%;top:9%');e.push(g);el(f,'up','left:'+pc(p[0])+';top:'+pc(p[1]-R-0.045));
+ function move(i,d){one(i,d);one((i+1)%4,-d);one((i+3)%4,-d);paint();}
+ P.forEach(function(p,i){var g=el(f,'gr','left:'+pc(p[0]-R)+';top:'+pc(p[1]-R)+';width:'+pc(2*R)+';height:'+pc(2*R)+';transition:transform .22s;filter:none',img(i%2?'gear-m':'gear-l')+'<i class="hand"></i>');e.push(g);
+  if(done){el(f,'num pop','left:'+pc(p[0]-0.075)+';top:'+pc(p[1]-0.075)+';width:15%;height:15%',img('plate')+'<span>'+[2,1,1,2][i]+'</span>');return;}
   var hub=el(f,'','left:'+pc(p[0])+';top:'+pc(p[1])+';width:1px;height:1px'),pad=el(f,'','left:'+pc(p[0]-R)+';top:'+pc(p[1]-R)+';width:'+pc(2*R)+';height:'+pc(2*R)+';border-radius:50%'),acc=0,mv=0,sx;
   pad.addEventListener('pointerdown',function(v){acc=mv=0;sx=v.clientX;});
   crank(pad,hub,function(d){mv+=Math.abs(d);if(l.dead)return;acc+=d;if(Math.abs(acc)>=38){var q=acc>0?1:-1;acc=0;move(i,q);used(l);}});
   pad.addEventListener('pointerup',function(v){if(mv<12&&!l.dead){move(i,sx>=mid(hub)[0]?1:-1);used(l);mv=99;}});});
- el(f,'eng','top:83%;font-size:calc(var(--s)*.042)','Tocca a destra o a sinistra del perno');
- l=lock(2,{max:9,clue:'Chi ne gira uno, smuove i vicini al contrario. Porta <b>tutti</b> i punti gialli in alto. Uno scatto, una mossa.',ok:function(){return pos.every(function(v){return v===0;});},reset:function(){pos=START.slice();deg=pos.map(function(v){return v*45;});l.left=9;paint();},
-  hint:function(n){if(n===1)return'Conta gli scatti per ogni ingranaggio: l\'ordine non importa.';n=(n-2)%4;l.reset();var i=[1,3,0,2][n],v=SOLVE[i];return NAME[i]+': '+Math.abs(v)+(Math.abs(v)===1?' scatto':' scatti')+' verso '+(v>0?'destra':'sinistra')+'. In tutto.';}});l.reset();}
+ if(done){pos=MARK.slice();deg=pos.map(function(v){return v*45;});paint();return;}
+ l=lock(2,{max:13,ok:function(){return pos.join()===MARK.join();},reset:function(){pos=START.slice();deg=pos.map(function(v){return v*45;});l.left=13;paint();},
+  open:function(){for(var i=0;i<4;i++){var d=(MARK[i]-pos[i]+12)%8-4;pos[i]=MARK[i];deg[i]+=d*45;}paint();l.left=2;},
+  hints:['Quattro segni messi in quadrato. Li ha <u>già visti</u>, su un altro lato.','Dove stavano le viti ci sono quattro tacche. Ognuna <u>guarda da una parte</u>.','L\'ordine dei giri non conta. Conta <u>quante volte</u> tocca ciascuno, e cosa combinano i vicini.']});l.reset();}
 
-// ----- 3: weights on a beam; the number under a hook is its distance from the middle
-function weights(f){var D=[-4,-2,-1,1,2,4],START=[5,8,9,4,13,3],GOAL=[5,13,3,9,4,8],w,e=[],sel=-1,l,b;
- el(f,'eng','top:8.5%','Tanto pesa a destra<br>quanto pesa a manca');
- var v=el(f,'','left:7%;top:27%;width:86%;height:20.2%',img('level'));b=el(v,'','width:11%;height:36%;top:32%;left:44.5%;transition:left .5s');b.id='bub';el(v,'mk','left:41%;top:27%;height:46%');el(v,'mk','left:58.5%;top:27%;height:46%');
- function paint(){var t=0;e.forEach(function(q,i){t+=w[i]*D[i];q.lastChild.textContent=w[i];q.className='tl'+(i===0?' nail':'')+(i===sel?' sel':'');});b.style.left=44.5+clamp(-t/34,-1,1)*21+'%';}
- D.forEach(function(d,i){var x=0.5+d*0.095+(d>0?0.035:-0.035);if(Math.abs(d)===4)x=d>0?0.875:0.125;if(Math.abs(d)===2)x=d>0?0.70:0.30;if(Math.abs(d)===1)x=d>0?0.57:0.43;
-  el(f,'','left:'+pc(x-0.006)+';top:47%;width:1.2%;height:8%;background:#e9c86a');var t=el(f,'tl','left:'+pc(x-0.06)+';top:55%;width:12%;height:16%',img('plate')+'<span></span>');e.push(t);el(f,'eng','left:'+pc(x-0.06)+';right:auto;width:12%;top:73%',''+Math.abs(d));
-  grab(t,function(){if(l.dead)return false;if(i===0){note('Quello è <u>inchiodato</u>.');return;}if(sel<0||sel===i){sel=sel===i?-1:i;tone(500,0.04,'square',0.04);paint();return;}var q=w[i];w[i]=w[sel];w[sel]=q;sel=-1;paint();used(l);},function(){});});
- el(f,'eng','top:85%;font-size:calc(var(--s)*.042)','Tocca due pesi per scambiarli');
- l=lock(3,{max:5,clue:'Stessi chili sui due lati <b>e</b> bolla in mezzo. Sotto ogni peso, la sua distanza dal centro. Il 5 è inchiodato.',ok:function(){return w.join()===GOAL.join();},reset:function(){w=START.slice();sel=-1;l.left=5;paint();},
-  hint:function(n){if(n===1)return'Ogni lato pesa 21.';if(n===2)return'Peso per distanza: fa 49 da una parte e 49 dall\'altra.';n=Math.min(n-2,3);l.reset();for(var i=1;i<=n;i++){var j=w.indexOf(GOAL[i]),q=w[i];w[i]=w[j];w[j]=q;l.left--;}paint();return'A sinistra, dal 5 verso il centro: '+GOAL.slice(1,Math.min(3,n+1)).join(', ')+(n>2?'. E a destra, vicino al centro, il 9':'')+'.';}});l.reset();}
+// ----- 3: a lever. Lead letters weigh as much as their place in the alphabet; the notches on the beam are the distances from the middle
+function weights(f,done){var V=function(c){return c.charCodeAt(0)-64;},HOOK=[-4,-3,-1],FIX=[[3,'D'],[4,'G']],BOXL=['B','I','F','A','H','C'],w,e=[],T=[],sel=null,l=null,b,on=B.key[3]||done;
+ function hx(d){return 0.5+d*0.103;}
+ el(f,'eng','top:8%','Qui anche le lettere pesano');
+ var v=el(f,'','left:7%;top:18%;width:86%;height:20.2%',img('level'));b=el(v,'','width:11%;height:36%;top:32%;left:44.5%;transition:left .5s');b.id='bub';el(v,'mk','left:41%;top:27%;height:46%');el(v,'mk','left:58.5%;top:27%;height:46%');
+ el(f,'','left:7%;top:41%;width:86%;height:2.2%;background:#c9962e;border:1px solid #1a0d05');for(var i=-4;i<5;i++)el(f,'','left:'+pc(hx(i)-0.006)+';top:'+(i?39.6:38)+'%;width:1.2%;height:'+(i?5:8)+'%;background:'+(i?'#f3d79a':'#ff8a5a'));
+ function hang(d,c){el(f,'','left:'+pc(hx(d)-0.005)+';top:43%;width:1%;height:7%;background:#e9c86a');return el(f,'tl'+(c?' nail':''),'left:'+pc(hx(d)-0.049)+';top:49%;width:9.8%;height:13%',img('plate')+'<span>'+(c||'')+'</span>');}
+ FIX.forEach(function(q){hang(q[0],q[1]);});
+ function paint(){var t=0;FIX.forEach(function(q){t+=q[0]*V(q[1]);});HOOK.forEach(function(d,i){if(w[i])t+=d*V(w[i]);e[i].lastChild.textContent=w[i]||'';e[i].className='tl'+(w[i]?done?' gold':'':' empty')+(sel==='h'+i?' sel':'');});T.forEach(function(q){q.e.style.visibility=w.indexOf(q.c)<0?'visible':'hidden';q.e.className='tl'+(sel===q.c?' sel':'');});b.style.left=44.5+clamp(-t/20,-1,1)*21+'%';}
+ HOOK.forEach(function(d,i){var h=hang(d);e.push(h);if(!on||done)return;grab(h,function(){if(l.dead)return false;if(sel&&sel[0]!=='h'){w[i]=sel;sel=null;paint();used(l);return;}if(w[i]){w[i]=null;tone(300,0.05,'square',0.04);paint();return;}sel=sel==='h'+i?null:'h'+i;paint();},function(){});});
+ if(done){w=['C','I','A'];paint();return;}
+ if(on)BOXL.forEach(function(c,i){var t=el(f,'tl','left:'+pc(0.13+i*0.127)+';top:73%;width:11%;height:14%',img('plate')+'<span>'+c+'</span>');T.push({c:c,e:t});grab(t,function(){if(l.dead)return false;if(sel&&sel[0]==='h'){w[+sel[1]]=c;sel=null;paint();used(l);return;}sel=sel===c?null:c;tone(500,0.04,'square',0.04);paint();},function(){});});
+ else el(f,'eng','top:76%','. . .');
+ l=lock(3,{max:9,ok:function(){return w[0]&&w[1]&&w[2]&&4*V(w[0])+3*V(w[1])+V(w[2])===40;},reset:function(){w=[null,null,null];sel=null;l.left=9;paint();},open:function(){w=['C','I','A'];paint();l.left=2;},
+  hints:['Il piombo è piombo. Ma <u>quanto pesa una lettera</u>? Un altro lato lo dice.','Le tacche sulla barra non sono un ornamento. Più uno sta lontano, <u>più si fa sentire</u>.','A destra i conti sono già fatti: <u>due lettere, due distanze</u>. A sinistra deve venire uguale.']});l.reset();}
 
-// ----- turning the box, help
-(function(){var x0,id=null;$('box').addEventListener('pointerdown',function(e){if(!B||B.open||B.wrap||e.target.closest('button,.sb'))return;audio();x0=e.clientX;id=e.pointerId;});
- window.addEventListener('pointermove',function(e){if(id!==e.pointerId||!B)return;B.drag=clamp((e.clientX-x0)/S*80,-85,85);});
- ['pointerup','pointercancel'].forEach(function(n){window.addEventListener(n,function(e){if(id!==e.pointerId||!B)return;id=null;var d=B.drag||0;B.ang+=d;B.drag=0;if(Math.abs(d)>16)turn(d>0?-1:1);else if(Math.abs(d)<2&&n==='pointerup'&&!e.target.closest('button')){tone(110,0.07,'triangle',0.12,70);setTimeout(function(){tone(90,0.07,'triangle',0.1,60);},170);}});});})();
+// ----- turning the box, using things on it, help. The help says where to look, then which idea to use; it opens a lock only if he asks twice
+(function(){var x0,y0,c0,id=null,room=false;$('box').addEventListener('pointerdown',function(e){if(!B||B.open||B.wrap||e.target.closest('button,.sb,#bag,#list,u.do'))return;audio();x0=e.clientX;y0=e.clientY;id=e.pointerId;room=!B.zoom;c0=B.cx;});
+ $('view').addEventListener('pointerdown',function(e){if(!B||!B.zoom||!B.sel||B.open||B.wrap||!e.target.closest('.fc'))return;e.stopPropagation();e.preventDefault();useFace(B.sel);},true);
+ window.addEventListener('pointermove',function(e){if(id!==e.pointerId||!B)return;if(room){if(B.drg||Math.abs(e.clientX-x0)>12){B.drg=true;B.pan=clamp(c0-(e.clientX-x0)/K+B.vw/2,B.vw/2,1024-B.vw/2);}return;}B.drag=clamp((e.clientX-x0)/S*80,-85,85);});
+ ['pointerup','pointercancel'].forEach(function(n){window.addEventListener(n,function(e){if(id!==e.pointerId||!B)return;id=null;if(room){if(!B.drg&&n==='pointerup')tapRoom(e.clientX,e.clientY);B.drg=false;return;}var d=B.drag||0;B.ang+=d;B.drag=0;if(Math.abs(d)>16)turn(d>0?-1:1);else if(Math.abs(d)<2&&n==='pointerup'&&!e.target.closest('button')){tone(110,0.07,'triangle',0.12,70);setTimeout(function(){tone(90,0.07,'triangle',0.1,60);},170);}});});})();
 $('nl').onclick=function(){if(B&&!B.open&&!B.wrap)turn(-1);};$('nr').onclick=function(){if(B&&!B.open&&!B.wrap)turn(1);};
-$('help').onclick=function(){if(!B||B.open)return;audio();if(B.wrap){note('Strofina la carta <u>col dito</u>, dappertutto.');return;}var f=face(),i;
- if(B.done[f]){note('Qui è fatto. <u>Gira la scatola</u>.');return;}B.tips++;$('help').className='btn';if(f&&B.sub[f]){note(LK[f].hint(++B.hint[f]),true);list();return;}
- if(f===0){if(B.done[1]+B.done[2]+B.done[3]<3){B.tips--;note('Prima servono le tre righe, sugli <u>altri lati</u>.');return;}for(i=0;i<7;i++){var v=KEY.charCodeAt(i)-65;if(B.w[i].v!==v){B.w[i].v=v;B.w[i].show();note(i<2?'Il primo è un dolce, e affoga nel rum.':i<5?'Il secondo è una sigla. Lavora di nascosto, a Langley.':'L\'intero? Pensa a chi ti chiama Papy.',true);tryKey();return;}}}
- if(f===1){for(i=0;i<4;i++)if(B['s'+i]()){note('Una la tolgo io. Ma non dirlo in giro.',true);return;}}
- if(f===2){B.gears();note('Il 24 fa da ponte, il 12 fa i tre giri. Poi la manovella.',true);return;}
- if(f===3){finger();}};
+$('swap').onclick=function(){if(B&&!B.open&&!B.wrap)view(!B.zoom);};
+// what is missing, looking at the whole room
+function roomHint(){var f=B.flag,k=B.key,has=function(i){return B.inv.indexOf(i)>=0;};
+ if(!B.sub[1])return k[1]?'Le viti girano in tondo, come il dito. E una, per dispetto, gira <u>al contrario</u>.':has('driver')?'Un cacciavite in tasca non svita niente.':'Per le viti serve l\'attrezzo delle viti. Sta <u>appeso</u>, come tutti gli altri.';
+ if(!B.sub[2]){if(!f.g12)return'Qualcosa, in questa stanza, fa <u>tin tin</u>. E ciò che cade in un buco, oggi, si pesca.';if(!f.g24)return'Qualcuno ha fatto <u>giardinaggio</u>, di recente. Male.';if(((k[2]||0)&6)!==6)return'Gli ingranaggi in tasca non girano.';return'Il lato lo dice: un giro tuo, tre giri suoi. Conta <u>i denti</u>. E quello di mezzo deve solo arrivarci.';}
+ if(!B.sub[3])return'Il mare non pende mai. La scatola, da un lato, <u>sì</u>.';
+ if(!k[3]){if(has('lettere'))return'Hai del piombo in tasca e tre ganci vuoti sulla scatola.';if(has('olio'))return'Hai qualcosa di <u>scivoloso</u>. E qualcosa, qui, non scorre.';if(has('oliva'))return'Un\'oliva intera non serve a niente. <u>Schiacciata</u>, invece...';return'Il <u>secondo cassetto</u> è gonfio. Chi lavora il legno sa cosa gli piace. E in Sardegna cresce sugli alberi.';}
+ return'La stanza ha dato tutto. Adesso <u>guarda la scatola</u>, tutti i lati, e mettili insieme.';}
+$('help').onclick=function(){if(!B||B.open)return;audio();if(B.wrap){note('Strofina la carta <u>col dito</u>, dappertutto.');return;}var f=face(),h,l=LK[f],go=null;$('help').className='btn';
+ if(!B.zoom||(f&&!B.done[f]&&(!B.sub[f]||f===3&&!B.key[3]))){B.tips++;if(B.zoom&&f===3&&!B.sub[3]){finger();return;}
+  if(B.zoom&&f===2&&!B.sub[2]&&((B.key[2]||0)&6)===6)note('Il lato lo dice: un giro tuo, tre giri suoi. Conta <u>i denti</u>. E quello di mezzo deve solo arrivarci.',true);else note(roomHint(),true);return;}
+ if(f&&B.done[f]){note('Qui è fatto. Ma quello che c\'è scritto <u>serve ancora</u>.');return;}
+ if(!f&&sides()<3){note('Tre perni, tre lati. Prima quelli.');return;}
+ var H=f?l.hints:['Un lato ti ha dato dei numeri, uno delle lettere, uno <u>una legge</u>. Le rotelle sono quattro... e tre.','La legge vale anche <u>al contrario</u>: se la A vale uno, uno vale...','Ora dilla ad alta voce. <u>Chi chiami così?</u>'];
+ h=B.hint[f]++;if(h<H.length){B.tips++;note(H[h],true);return;}
+ go=f?function(){B.tips+=3;l.open();l.dead=false;used(l);}:function(){B.tips+=3;KEY.split('').forEach(function(k,i){B.w[i].v=k.charCodeAt(0)-65;B.w[i].show();});tryKey();};
+ note(H[(h+1)%H.length]+'<br><br>Oppure mi apro da solo. Ma poi lo sappiamo in due: <u class="do" id="do">APRITI</u>',true);$('do').onclick=function(){if(l&&l.dead||f&&B.done[f])return;note('E va bene. È Natale.',true);go();};};
 
 // ----- the lid
-function finaleBox(){B.open=true;$('list').style.display='none';$('help').style.display=$('nl').style.display=$('nr').style.display='none';note('<u>Babacia</u>. Solo io la chiamo così.');buzz([200,60,200,60,400]);$('cube').className='shk';for(var i=0;i<9;i++)setTimeout(function(k){return function(){tone(90+k*18,0.12,'sawtooth',0.06);};}(i),i*150);
+function finaleBox(){B.open=true;$('list').style.display='none';$('bag').style.display=$('swap').style.display=$('help').style.display=$('nl').style.display=$('nr').style.display='none';note('<u>Babacia</u>. Solo io la chiamo così.');buzz([200,60,200,60,400]);$('cube').className='shk';for(var i=0;i<9;i++)setTimeout(function(k){return function(){tone(90+k*18,0.12,'sawtooth',0.06);};}(i),i*150);
  setTimeout(function(){$('cube').className='';B.lid.style.transition='transform 1.1s ease-in';B.lid.style.transformOrigin='50% 100%';B.lid.style.transform='rotateX(90deg) translateZ('+S/2+'px) translateY('+(-S*0.9)+'px) rotateX(-70deg)';$('white').style.opacity=1;seq([523,659,784,1046,1318,1568],140);},2300);
  setTimeout(opened,3500);}
 var NOTE=[0.498,0.576];                                                            // centre of the paper note in aperta.webp
 function opened(){forget();$('box').style.display='none';var o=$('open'),k=Math.max(W/1024,H/1536);o.style.backgroundImage='url(img/aperta.webp)';o.style.display='block';$('card').style.left=W/2+(NOTE[0]-0.5)*1024*k+'px';$('card').style.top=H/2+(NOTE[1]-0.5)*1536*k+'px';$('white').style.opacity=0;scene='open';
  var L=['Tutto questo lavoro... ed è vuota?','C\'è solo un biglietto. Con una data.','Domani.'],i=0;function nx(){if(i>=L.length){o.style.display='none';o.onclick=null;end();return;}$('says').innerHTML='<span class="c">PAPY: </span>'+L[i++];tone(520,0.05,'square',0.04);}nx();var t0=NOW;o.onclick=function(){if(NOW-t0>0.7){t0=NOW;nx();}};}
 function mins(t){t=Math.round(t);var m=Math.floor(t/60);return m?m+(m===1?' minuto':' minuti')+(t%60?' e '+t%60+' secondi':''):t+' secondi';}
-function end(){scene='fin';var n=G.caught,h=B.tips;$('score').innerHTML='Scatola aperta in '+mins(B.time)+'.<br>Lenze spezzate: '+(n||'nessuna')+'.<br>Aiutini: '+(h||'nessuno')+'.<br>Grado: '+(h===0&&n<3?'MASTRO PAPY, SCASSINATORE GENTILE':h===0?'MASTRO PAPY':h<6?'APPRENDISTA DI LUSSO':'CLIENTE DEL FERRAMENTA')+'.';
+function end(){scene='fin';var n=G.caught,h=B.tips;$('score').innerHTML='Scatola aperta in '+mins(B.time)+'.<br>Lenze spezzate: '+(n||'nessuna')+'.<br>Aiutini: '+(h||'nessuno')+'.<br>Grado: '+(h===0&&n<3?'MASTRO PAPY, SCASSINATORE GENTILE':h===0?'MASTRO PAPY':h<8?'APPRENDISTA DI LUSSO':'CLIENTE DEL FERRAMENTA')+'.';
  $('fin').style.display='block';$('fin').className='sheet';void $('fin').offsetWidth;$('fin').className='sheet on';seq([196,0,196,0,262],180);}
 $('go').onclick=function(){this.href='https://wa.me/?text='+encodeURIComponent('Babacia, la scatola \u00e8 aperta! Ci ho messo '+mins(B.time)+'.\n\nDentro c\'era solo una data. Domani sono pronto.\n\nPapy');};
-$('again').onclick=function(){$('fin').style.display='none';['help','nl','nr'].forEach(function(n){$(n).style.display='';});B=null;forget();newGame();G.tut=[0,0,0];dive();};
+$('again').onclick=function(){$('fin').style.display='none';['help','nl','nr','swap'].forEach(function(n){$(n).style.display='';});B=null;forget();newGame();G.tut=[0,0,0];dive();};
 
 // ---------- input and loop ----------
 app.addEventListener('pointerdown',function(e){if(e.target.closest('#mute,#skip,.sheet'))return;e.preventDefault();audio();
@@ -471,9 +581,10 @@ resize();newGame();requestAnimationFrame(frame);
 // SALTA: only for Ale's checks (?prova=1): next stage, or next mechanism
 if(/[?&]prova=1/.test(location.search)){$('skip').style.display='block';$('hud').style.top='70px';$('skip').onclick=function(){if(left>0)return;audio();
  if(scene==='title'||scene==='say'||scene==='play'){['title','tap','dlg','hint'].forEach(function(i){$(i).style.display='none';});hud();toBox();}
- else if(scene==='box'&&!B.open){if(B.wrap){bare();return;}var f=[1,2,3].filter(function(i){return!B.done[i];})[0];if(!f){KEY.split('').forEach(function(k,i){B.w[i].v=k.charCodeAt(0)-65;B.w[i].show();});tryKey();return;}if(B.sub[f])B.done[f]=1;else B.sub[f]=1;save();B.to=B.ang=-90*f;build2();}};}
+ else if(scene==='box'&&!B.open){if(B.wrap){bare();return;}var f=[1,2,3].filter(function(i){return!B.done[i];})[0];if(!B.zoom)view(true);if(!f){KEY.split('').forEach(function(k,i){B.w[i].v=k.charCodeAt(0)-65;B.w[i].show();});tryKey();return;}
+  if(B.sub[f]&&(f<3||B.key[3])){B.done[f]=1;}else{B.sub[f]=1;B.key[f]=f===2?7:1;['driver','g18','g12','g24','let','olio'].slice(f===1?0:f===2?1:4,f===1?1:f===2?4:6).forEach(function(k){B.flag[k]=1;});B.inv=B.inv.filter(function(k){return k==='lenza'||k==='driver';});if(B.inv.indexOf('driver')<0)B.inv.push('driver');paintRoom();bag();}save();B.to=B.ang=-90*f;build2();}};}
 function build2(){var a=B.to;build();B.to=B.ang=a;B.L=LK[face()];list();}
-if(TEST)window.__v={get G(){return G;},get scene(){return scene;},get hold(){return hold;},get B(){return B;},face:face,LK:LK};
+if(TEST)window.__v={view:view,get K(){return K;},get G(){return G;},get scene(){return scene;},get hold(){return hold;},get B(){return B;},face:face,LK:LK};
 })();
 </script>
 </body>
