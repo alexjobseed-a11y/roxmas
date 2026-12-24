@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
 <title>Il Pacco Misterioso</title>
 <meta name="description" content="Vigilia di Natale, Masua. C'è un pacco sul molo. E si muove.">
 <meta property="og:title" content="Il Pacco Misterioso">
@@ -62,10 +63,10 @@ u.do{display:inline-block;margin-top:2px;padding:7px 10px;background:#ffd23f;col
 #view{position:absolute;left:0;right:0;perspective:1100px}
 #view::before{content:'';position:absolute;left:50%;top:50%;width:calc(var(--s)*1.24);height:calc(var(--s)*.15);margin:calc(var(--s)*.51) 0 0 calc(var(--s)*-.62);background:radial-gradient(closest-side,rgba(30,8,4,.75),rgba(30,8,4,0))}
 #cube{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
-.fc{position:absolute;width:var(--s);height:var(--s);left:calc(var(--s)/-2);top:calc(var(--s)/-2);background:url(img/wood.webp) center/100% 100%;backface-visibility:hidden;touch-action:none}
+.fc{position:absolute;width:var(--s);height:var(--s);left:calc(var(--s)/-2);top:calc(var(--s)/-2);background:url(img/wood.webp) center/100% 100%;-webkit-backface-visibility:hidden;backface-visibility:hidden;touch-action:none}
 .fc canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .fc.dim:after{content:'';position:absolute;inset:0;background:rgba(10,6,20,.45);pointer-events:none}
-.fc *{position:absolute}.fc img{-webkit-user-drag:none;pointer-events:none;width:100%;height:100%;left:0;top:0}
+.fc *{position:absolute}.fc br{position:static}.fc img{-webkit-user-drag:none;pointer-events:none;width:100%;height:100%;left:0;top:0}
 .eng{left:9%;right:9%;text-align:center;font-family:Georgia,'Times New Roman',serif;font-weight:700;color:#f3d79a;text-shadow:0 2px 0 #1a0d05,0 -1px 0 #1a0d05;font-size:calc(var(--s)*.052);line-height:1.3}
 .pl{display:flex;align-items:center;justify-content:center}.pl span{position:relative;font:700 calc(var(--s)*.058)/1.25 Georgia,'Times New Roman',serif;color:#3a2206;text-align:center;padding:0 12%}
 .pl span small{display:block;position:static;font-size:.72em;letter-spacing:1px}
@@ -135,7 +136,7 @@ var rnd=function(a,b){return a+Math.random()*(b-a);},pick=function(a){return a[M
 
 // ---------- sound ----------
 var AC=null,muted=false;
-function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();}
+function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state!=='running'&&AC.state!=='closed'){var r=AC.resume();if(r&&r.catch)r.catch(function(){});}}
 function tone(f,d,type,vol,slide){if(muted||!AC)return;var t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=type||'square';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(vol||0.05,t);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+0.02);}
 function seq(n,step){n.forEach(function(f,i){setTimeout(function(){if(f)tone(f,step/1000*0.9,'square',0.06);},i*step);});}
 function buzz(m){if(!muted&&navigator.vibrate){try{navigator.vibrate(m);}catch(e){}}}
@@ -442,6 +443,7 @@ function wrapUp(){B.papers=FC.concat([B.lid]).map(function(f,i){if(i)return el(f
    for(var k=1;k<=m;k++){var qx=p[0]+(px-p[0])*k/m,qy=p[1]+(py-p[1])*k/m;x.beginPath();for(var a=0;a<9;a++){var q=rnd(30,58);x.lineTo(qx+Math.cos(a*0.698)*q,qy+Math.sin(a*0.698)*q);}x.fill();
     for(var gx=-1;gx<2;gx++)for(var gy=-1;gy<2;gy++){var cxx=Math.floor(qx/40)+gx,cyy=Math.floor(qy/40)+gy,key=cxx+','+cyy;if(cxx>=0&&cyy>=0&&cxx<12&&cyy<12&&!got[key]){got[key]=1;n++;if(n%5===0){tone(rnd(900,2400),0.05,'sawtooth',0.025,300);buzz(8);}}}}
    if(n>86&&B.wrap)bare();}
+  if(!i){var V=$('view');V.onpointerdown=function(){last=null;};V.onpointermove=function(e){if(B&&B.wrap&&(e.buttons||e.pointerType==='touch'))tear(e);};} // a stroke may start beside the parcel
   grab(c,function(e){last=null;tear(e);},tear);return c;});}
 function bare(){B.wrap=false;tone(700,0.5,'sawtooth',0.05,90);B.papers.forEach(function(p){p.style.pointerEvents='none';p.className='fall';});setTimeout(function(){B.papers.forEach(function(p){p.remove();});},950);save();list();bag();$('swap').style.display='';
  note('Una scatola a segreti! Devo aprire i <u>3 lati</u>, poi il lucchetto. Gli attrezzi sono in <u>OFFICINA</u>. Se mi blocco: <u>AIUTINO</u>.');B.said.f000=B.said.f00=1;}
@@ -597,6 +599,9 @@ window.addEventListener('pointermove',function(e){if(!hold||scene!=='play')retur
 ['pointerup','pointercancel','blur'].forEach(function(n){window.addEventListener(n,function(){if(hold&&n==='pointerup'&&scene==='play'&&G.st==='aim')throwHook();hold=false;});});
 document.addEventListener('visibilitychange',function(){hold=false;});
 document.addEventListener('contextmenu',function(e){e.preventDefault();});
+// iPhone: sound may only start when the finger lifts (not on pointerdown), and a drag must never move the page itself
+['touchend','click'].forEach(function(n){window.addEventListener(n,function(){if(!muted)audio();},true);});
+document.addEventListener('touchmove',function(e){if(e.cancelable&&!(e.target.closest&&e.target.closest('.sheet:not(#box)')))e.preventDefault();},{passive:false});
 var last=performance.now();
 function frame(now){var dt=clamp((now-last)/1000,0,scene==='box'?0.12:0.05);last=now;NOW+=dt;cx.setTransform(DPR,0,0,DPR,0,0);if(scene==='box'&&B)spin(dt);else if(scene!=='open'&&scene!=='fin'){update(dt);draw(dt);}requestAnimationFrame(frame);}
 resize();newGame();requestAnimationFrame(frame);
